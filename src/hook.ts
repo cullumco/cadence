@@ -5,6 +5,7 @@ import { collectSignals } from "./envelope.js";
 import { render } from "./inject.js";
 import { buildTuneEntry, appendTuneEntryBounded } from "./learn.js";
 import { debug } from "./debug.js";
+import { workProfileActive, onPrompt, hookOutput } from "./work/live.js";
 import { recordMusic } from "./providers/music.js";
 import type { Signal, UserState, StateWithCadence, ActivitySignal } from "./types.js";
 
@@ -36,8 +37,21 @@ async function main() {
   // subprocesses spawned, nothing injected. `cadence resume` turns it back on.
   if (await isPaused()) process.exit(0);
 
-  const { cwd, prompt, session_id } = await readStdin();
+  const input = await readStdin();
+  const { cwd, prompt, session_id } = input;
   const projectDir = cwd ?? process.cwd();
+
+  // Experimental work profile (opt-in): its own minimal path. None of the
+  // legacy collectors below run, and nothing about autonomy is ever said.
+  if (await workProfileActive()) {
+    const block = await Promise.race([
+      onPrompt(input).catch(() => ""),
+      new Promise<string>((r) => setTimeout(() => r(""), TOTAL_BUDGET_MS).unref()),
+    ]);
+    if (!block) process.exit(0);
+    process.stdout.write(hookOutput("UserPromptSubmit", block), () => process.exit(0));
+    return;
+  }
 
   // Pins + the opt-in registry are tiny local reads; load them first so signal
   // collection knows which opt-in providers to run, then race only the
