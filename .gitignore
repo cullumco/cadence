@@ -12,3 +12,6 @@ coverage/
 
 # agent worktrees (Workflow tool isolation)
 .claude/worktrees/
+
+# experiment outputs (local only — responses, ratings, mappings)
+experiment-runs/
