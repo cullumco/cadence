@@ -832,6 +832,9 @@ const HELP = `
                                 empty stdout = nothing to inject, always exit 0)
     cadence mcp                 stdio MCP server — same room in Claude Desktop etc.
                                 (don't add it inside Claude Code: hooks already inject)
+
+  experimental (research only — see docs/experiment/RUNBOOK.md)
+    cadence experiment ...      blind four-arm comparison (dry-run, run, rate, lock, reveal)
 `;
 
 async function main() {
@@ -882,6 +885,8 @@ async function main() {
       // The generic harness primitive: stdout is ONLY the injectable payload
       // (block, JSON, or nothing) — see src/envelope-cli.ts for the contract.
       return cmdEnvelope(rest);
+    case "experiment":
+      return (await import("./experiment-cli.js")).cmdExperiment(rest);
     case "mcp":
       // stdio MCP server: from here on stdout is the JSON-RPC channel — print
       // nothing else. Runs until the client closes stdin.
