@@ -4,6 +4,7 @@ import { getSelfReportSignal, STALE_AFTER_MS, REFRESH_SOON_MS } from "./provider
 import { loadOverrides } from "./cadence.js";
 import { isPaused } from "./config.js";
 import { debug } from "./debug.js";
+import { workProfileActive, onSessionStart } from "./work/live.js";
 
 /* ─────────────────────────────────────────────────────────────────────────
  * Claude Code SessionStart adapter: one short, human-facing line when a
@@ -98,7 +99,29 @@ async function collectInfo(): Promise<SessionInfo> {
   };
 }
 
+async function readStdin(): Promise<Record<string, unknown>> {
+  if (process.stdin.isTTY) return {};
+  let raw = "";
+  for await (const chunk of process.stdin) raw += chunk;
+  try {
+    return JSON.parse(raw) as Record<string, unknown>;
+  } catch {
+    return {};
+  }
+}
+
 async function main() {
+  // Paused wins (the greeting below says so); otherwise the work profile
+  // registers the new session as a boundary and greets the USER only.
+  if (!(await isPaused()) && (await workProfileActive())) {
+    const input = (await readStdin()) as { cwd?: string; session_id?: string };
+    const hint = await Promise.race([
+      onSessionStart(input).catch(() => ""),
+      new Promise<string>((r) => setTimeout(() => r(""), BUDGET_MS).unref()),
+    ]);
+    if (hint) process.stdout.write(JSON.stringify({ systemMessage: hint }));
+    return;
+  }
   const hint = composeHint(await collectInfo());
   if (!hint) process.exit(0); // same contract as the prompt hook: silent when empty
   process.stdout.write(JSON.stringify({ systemMessage: hint }));

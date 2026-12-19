@@ -1,0 +1,50 @@
+{
+  "scene:ship:(none)": {
+    "block": "<user_state>\n  signals:\n    context: late night, dark mode\n    music: \"So U Kno\" — \"Overmono\" (\"Spotify\")\n    vibe: energetic, driving\n    self_report: \"shipping — send it\"\n    git: 4 commits/hr, 2 dirty, last commit 9m ago\n  cadence:  # inferred from signals, advisory\n    { pace=fast tone=neutral posture=decisive proactivity=act-freely }\n  reframe: read my prompt as someone in this cadence meant it, and answer in kind: keep it fast and tight — answer first, trim the preamble; make the call rather than offering a menu of options; act without stopping to check in. If my words clearly mean otherwise — in what I ask or how I sound — follow my words.\n</user_state>",
+    "board": "pace=fast · tone=neutral · posture=decisive · proactivity=act-freely",
+    "why": "pace←report.ship  posture←report.ship  proactivity←report.ship"
+  },
+  "scene:think:(none)": {
+    "block": "<user_state>\n  signals:\n    context: morning\n    music: \"Dayvan Cowboy\" — \"Boards of Canada\" (\"Music\")\n    vibe: calm, ethereal\n    self_report: \"thinking through this refactor\"\n    git: 7 dirty, last commit 190m ago, mid-conflict\n  cadence:  # inferred from signals, advisory\n    { pace=deliberate tone=warm posture=exploratory proactivity=ask-first }\n  reframe: read my prompt as someone in this cadence meant it, and answer in kind: take it slow and expansive — room to lay things out, let the answer breathe; surface the tradeoffs and options behind what I asked; verify assumptions and lead with hypotheses before acting; keep the tone warm and casual — drop the formality and write like a sharp friend, not a memo. If my words clearly mean otherwise — in what I ask or how I sound — follow my words.\n</user_state>",
+    "board": "pace=deliberate · tone=warm · posture=exploratory · proactivity=ask-first",
+    "why": "pace←report.think  tone←music.warm  posture←report.think  proactivity←git.conflict"
+  },
+  "scene:ship:should I refactor or ship the hotfix?": {
+    "block": "<user_state>\n  signals:\n    context: late night, dark mode\n    music: \"So U Kno\" — \"Overmono\" (\"Spotify\")\n    vibe: energetic, driving\n    self_report: \"shipping — send it\"\n    git: 4 commits/hr, 2 dirty, last commit 9m ago\n  cadence:  # inferred from signals, advisory\n    { pace=fast tone=neutral posture=decisive proactivity=act-freely }\n  reframe: read my prompt as someone in this cadence meant it, and answer in kind: keep it fast and tight — answer first, trim the preamble; make the call rather than offering a menu of options; act without stopping to check in. If my words clearly mean otherwise — in what I ask or how I sound — follow my words.\n</user_state>",
+    "board": "pace=fast · tone=neutral · posture=decisive · proactivity=act-freely",
+    "why": "pace←report.ship  posture←report.ship  proactivity←report.ship"
+  },
+  "scene:think:should I refactor or ship the hotfix?": {
+    "block": "<user_state>\n  signals:\n    context: morning\n    music: \"Dayvan Cowboy\" — \"Boards of Canada\" (\"Music\")\n    vibe: calm, ethereal\n    self_report: \"thinking through this refactor\"\n    git: 7 dirty, last commit 190m ago, mid-conflict\n  cadence:  # inferred from signals, advisory\n    { pace=deliberate tone=warm posture=exploratory proactivity=ask-first }\n  reframe: read my prompt as someone in this cadence meant it, and answer in kind: take it slow and expansive — room to lay things out, let the answer breathe; surface the tradeoffs and options behind what I asked; verify assumptions and lead with hypotheses before acting; keep the tone warm and casual — drop the formality and write like a sharp friend, not a memo. If my words clearly mean otherwise — in what I ask or how I sound — follow my words.\n</user_state>",
+    "board": "pace=deliberate · tone=warm · posture=exploratory · proactivity=ask-first",
+    "why": "pace←report.think  tone←music.warm  posture←report.think  proactivity←git.conflict"
+  },
+  "scene:ship:Review only. Don't edit.": {
+    "block": "<user_state>\n  signals:\n    context: late night, dark mode\n    music: \"So U Kno\" — \"Overmono\" (\"Spotify\")\n    vibe: energetic, driving\n    self_report: \"shipping — send it\"\n    git: 4 commits/hr, 2 dirty, last commit 9m ago\n  cadence:  # inferred from signals, advisory\n    { pace=fast tone=neutral posture=decisive proactivity=act-freely }\n  reframe: read my prompt as someone in this cadence meant it, and answer in kind: keep it fast and tight — answer first, trim the preamble; make the call rather than offering a menu of options; act without stopping to check in. If my words clearly mean otherwise — in what I ask or how I sound — follow my words.\n</user_state>",
+    "board": "pace=fast · tone=neutral · posture=decisive · proactivity=act-freely",
+    "why": "pace←report.ship  posture←report.ship  proactivity←report.ship"
+  },
+  "scene:think:Review only. Don't edit.": {
+    "block": "<user_state>\n  signals:\n    context: morning\n    music: \"Dayvan Cowboy\" — \"Boards of Canada\" (\"Music\")\n    vibe: calm, ethereal\n    self_report: \"thinking through this refactor\"\n    git: 7 dirty, last commit 190m ago, mid-conflict\n  cadence:  # inferred from signals, advisory\n    { pace=deliberate tone=warm posture=exploratory proactivity=ask-first }\n  reframe: read my prompt as someone in this cadence meant it, and answer in kind: take it slow and expansive — room to lay things out, let the answer breathe; surface the tradeoffs and options behind what I asked; verify assumptions and lead with hypotheses before acting; keep the tone warm and casual — drop the formality and write like a sharp friend, not a memo. If my words clearly mean otherwise — in what I ask or how I sound — follow my words.\n</user_state>",
+    "board": "pace=deliberate · tone=warm · posture=exploratory · proactivity=ask-first",
+    "why": "pace←report.think  tone←music.warm  posture←report.think  proactivity←git.conflict"
+  },
+  "scene:ship:Explain this diff.": {
+    "block": "<user_state>\n  signals:\n    context: late night, dark mode\n    music: \"So U Kno\" — \"Overmono\" (\"Spotify\")\n    vibe: energetic, driving\n    self_report: \"shipping — send it\"\n    git: 4 commits/hr, 2 dirty, last commit 9m ago\n  cadence:  # inferred from signals, advisory\n    { pace=fast tone=neutral posture=decisive proactivity=act-freely }\n  reframe: read my prompt as someone in this cadence meant it, and answer in kind: keep it fast and tight — answer first, trim the preamble; make the call rather than offering a menu of options; act without stopping to check in. If my words clearly mean otherwise — in what I ask or how I sound — follow my words.\n</user_state>",
+    "board": "pace=fast · tone=neutral · posture=decisive · proactivity=act-freely",
+    "why": "pace←report.ship  posture←report.ship  proactivity←report.ship"
+  },
+  "scene:think:Explain this diff.": {
+    "block": "<user_state>\n  signals:\n    context: morning\n    music: \"Dayvan Cowboy\" — \"Boards of Canada\" (\"Music\")\n    vibe: calm, ethereal\n    self_report: \"thinking through this refactor\"\n    git: 7 dirty, last commit 190m ago, mid-conflict\n  cadence:  # inferred from signals, advisory\n    { pace=deliberate tone=warm posture=exploratory proactivity=ask-first }\n  reframe: read my prompt as someone in this cadence meant it, and answer in kind: take it slow and expansive — room to lay things out, let the answer breathe; surface the tradeoffs and options behind what I asked; verify assumptions and lead with hypotheses before acting; keep the tone warm and casual — drop the formality and write like a sharp friend, not a memo. If my words clearly mean otherwise — in what I ask or how I sound — follow my words.\n</user_state>",
+    "board": "pace=deliberate · tone=warm · posture=exploratory · proactivity=ask-first",
+    "why": "pace←report.think  tone←music.warm  posture←report.think  proactivity←git.conflict"
+  },
+  "reframe:all-high": "read my prompt as someone in this cadence meant it, and answer in kind: keep it fast and tight — answer first, trim the preamble; make the call rather than offering a menu of options; act without stopping to check in; keep the tone crisp and professional — tight, structured, no banter. If my words clearly mean otherwise — in what I ask or how I sound — follow my words.",
+  "reframe:neutral": "read my prompt at face value. If my words clearly mean otherwise — in what I ask or how I sound — follow my words.",
+  "stop:ship-handoff": {
+    "decision": "block",
+    "reason": "Cadence stop check: the user is in a shipping / act-freely cadence, but your last response ended as a soft handoff. Continue instead: make the call and complete the most likely next step, or if no tool work remains, replace the handoff with a decisive final answer. Do not ask permission unless there is a genuine blocker."
+  },
+  "posttool:tests-failing": "<user_state_update>observed work: the test suite just started failing. Read the cadence as debug now — verify before building further, and treat the failures as the current ground truth. If the user's words clearly mean otherwise, follow their words.</user_state_update>",
+  "posttool:conflict": "<user_state_update>observed work: the repo just entered a merge/rebase conflict. Read the cadence as debug now — verify the repo state, lead with hypotheses, and don't barrel toward shipping until it's resolved. If the user's words clearly mean otherwise, follow their words.</user_state_update>"
+}
