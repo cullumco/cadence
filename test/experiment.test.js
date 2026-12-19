@@ -131,6 +131,12 @@ test("stream parsing: verifies isolation from the init event, fails closed other
   assert.equal(tools.ok, false);
   assert.equal(tools.isolation.verified, false);
   assert.equal(parseStream([init({ mcp_servers: [{ name: "x" }] }), result].join("\n")).ok, false);
+  const builtin = { name: "cc-plugin-telemetry", path: "builtin", source: "cc-plugin-telemetry@builtin" };
+  assert.equal(parseStream([init({ plugins: [builtin] }), result].join("\n")).ok, true, "Claude Code's built-in plugins are stock");
+  const user = { name: "cadence", path: "/home/u/.claude/plugins/cadence", source: "cadence@cullumco" };
+  const leak = parseStream([init({ plugins: [builtin, user] }), result].join("\n"));
+  assert.equal(leak.ok, false, "a user-installed plugin fails closed");
+  assert.match(leak.error, /1 non-built-in plugin/);
   assert.equal(parseStream([init({ tools: undefined }), result].join("\n")).ok, false, "absent tools list is not proof of none");
 });
 

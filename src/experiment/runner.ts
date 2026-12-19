@@ -184,14 +184,19 @@ export function parseStream(stdout: string): CallResult {
   if (!init) return { ok: false, error: "no init event: isolation cannot be verified", isolation: { verified: false, detail: "init missing" } };
   const tools = Array.isArray(init["tools"]) ? (init["tools"] as unknown[]) : null;
   const mcp = Array.isArray(init["mcp_servers"]) ? (init["mcp_servers"] as unknown[]) : null;
-  const plugins = Array.isArray(init["plugins"]) ? (init["plugins"] as unknown[]) : [];
+  // Claude Code's own built-in plugins (path "builtin") ship with every
+  // install and stay on under --safe-mode; they are part of stock Claude Code
+  // and identical across arms. Anything user-installed fails closed.
+  const plugins = (Array.isArray(init["plugins"]) ? (init["plugins"] as unknown[]) : []).filter(
+    (p) => !(p && typeof p === "object" && (p as Record<string, unknown>)["path"] === "builtin")
+  );
   const problems: string[] = [];
   if (tools === null) problems.push("tools list absent");
   else if (tools.length > 0) problems.push(`tools present: ${tools.slice(0, 5).join(",")}`);
   if (mcp === null) problems.push("mcp_servers list absent");
   else if (mcp.length > 0) problems.push(`${mcp.length} MCP server(s)`);
-  if (plugins.length > 0) problems.push(`${plugins.length} plugin(s)`);
-  const isolation = { verified: problems.length === 0, detail: problems.join("; ") || "no tools, no MCP, no plugins" };
+  if (plugins.length > 0) problems.push(`${plugins.length} non-built-in plugin(s)`);
+  const isolation = { verified: problems.length === 0, detail: problems.join("; ") || "no tools, no MCP, built-in plugins only" };
   if (!isolation.verified) return { ok: false, error: `isolation failed: ${isolation.detail}`, isolation };
   if (!result) return { ok: false, error: "no result event", isolation };
 

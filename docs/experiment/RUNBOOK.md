@@ -42,7 +42,9 @@ node bin/cadence experiment status       # metadata only: tokens, cost, latency,
   cost stops the run.
 - **Isolation, failing closed.** The run refuses to start if `claude --help`
   lacks any required flag. It stops if the CLI's init event shows any tool, MCP
-  server or plugin, or shows no tool list at all. Each child runs in a fresh
+  server or user-installed plugin, or shows no tool list at all. Claude Code's
+  own built-in plugins (`path: "builtin"`, kept by `--safe-mode`) are stock and
+  allowed. Each child runs in a fresh
   empty temp directory with `CADENCE_PAUSED=1`, auto memory off, and an output
   cap of `CLAUDE_CODE_MAX_OUTPUT_TOKENS=4000`. Flags used: `-p --output-format
   stream-json --verbose --tools "" --strict-mcp-config --safe-mode
