@@ -242,3 +242,23 @@ flag. Any new hook must add the same first-line check.
   `spotify-token.json` (cached access token), `workstate.json` (PostToolUse
   conflict/thrash/tests state), `tune.json` (opt-in learning log — derived
   prompt features only, never text; pruned to 500 entries on every write).
+
+## Experimental work profile (branch `experiment/work-profile`)
+
+A research experiment, not product: does evidence about the work beat a good
+CLAUDE.md alone? Docs live in `docs/experiment/` (ASSESSMENT, RUNBOOK,
+TRIAL-PROTOCOL). Kept apart from README/site copy on purpose.
+
+- `src/work/policy.ts`: pure `decideWork(observations, now)` → zero or one
+  suggestion + trace. The same function serves replay arm D, `cadence work
+  preview`, and the live hooks. It must never infer mood/competence/permission
+  or raise autonomy.
+- `src/work/live.ts` + `store.ts`: the Claude Code adapter. Each hook checks
+  pause FIRST (unchanged), then `workProfileActive()` (`CADENCE_PROFILE=work`
+  or config `"profile": "work"`), and takes the minimal path. Stop never
+  blocks in work mode. State: `~/.cadence/work/`, opaque ids only.
+- `src/experiment/*` + `src/experiment-cli.ts`: fixtures, arms, runner (fake
+  and isolated `claude -p`), blind rating, report. Offline unless `--live`.
+- Legacy behavior is the control: `test/legacy-snapshots.test.js` must stay
+  green without `UPDATE_SNAPSHOTS=1`.
+- `npm test` runs every `test/*.test.js`.

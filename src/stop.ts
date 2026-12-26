@@ -9,6 +9,7 @@ import { SHIP_PATTERN } from "./dj.js";
 import { isPaused } from "./config.js";
 import { maybeSpawnMusicSampler } from "./providers/music.js";
 import type { Cadence, Signal, UserState } from "./types.js";
+import { workProfileActive, onStop } from "./work/live.js";
 
 const TOTAL_BUDGET_MS = 1500;
 
@@ -117,6 +118,14 @@ export function decideStop(
 
 async function main() {
   if (await isPaused()) return; // user asked for silence — never block while paused
+  if (await workProfileActive()) {
+    // work profile: record a checkpoint and say NOTHING. It never blocks Stop.
+    await Promise.race([
+      onStop(await readStdin()).catch(() => {}),
+      new Promise<void>((r) => setTimeout(r, TOTAL_BUDGET_MS).unref()),
+    ]);
+    return;
+  }
   await maybeSpawnMusicSampler(); // long runs with no prompts still get a music sample every ~5 min
   const input = await readStdin();
   const projectDir = input.cwd ?? process.cwd();

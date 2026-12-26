@@ -7,6 +7,7 @@ import { getGitSignal } from "./providers/git.js";
 import { isPaused } from "./config.js";
 import { maybeSpawnMusicSampler } from "./providers/music.js";
 import { djEventForTransitions, maybeSpawnDj } from "./dj.js";
+import { workProfileActive, onPostTool, hookOutput } from "./work/live.js";
 
 /* ─────────────────────────────────────────────────────────────────────────
  * PostToolUse adapter — V2 "after-the-fact" refinement, conservative cut.
@@ -223,6 +224,15 @@ async function readStdin(): Promise<PostToolInput> {
 
 async function main() {
   if (await isPaused()) return; // user asked for silence — observe nothing
+  if (await workProfileActive()) {
+    // work profile: no samplers, no DJ, no legacy edges — only node:test runs
+    const block = await Promise.race([
+      onPostTool(await readStdin()).catch(() => ""),
+      new Promise<string>((r) => setTimeout(() => r(""), TOTAL_BUDGET_MS).unref()),
+    ]);
+    if (block) process.stdout.write(hookOutput("PostToolUse", block));
+    return;
+  }
   await maybeSpawnMusicSampler(); // long runs with no prompts still get a music sample every ~5 min
   const input = await readStdin();
   if (!shouldCheck(input)) return;

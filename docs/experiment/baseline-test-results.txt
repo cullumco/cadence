@@ -1,0 +1,1317 @@
+
+> @cullumco/cadence@0.4.0 test
+> node --test test/*.test.js
+
+TAP version 13
+# Subtest: tagsToVibe: high-energy genres read fast + aggressive
+ok 1 - tagsToVibe: high-energy genres read fast + aggressive
+  ---
+  duration_ms: 3.265234
+  type: 'test'
+  ...
+# Subtest: tagsToVibe: ambient/classical reads low energy + calm
+ok 2 - tagsToVibe: ambient/classical reads low energy + calm
+  ---
+  duration_ms: 0.20781
+  type: 'test'
+  ...
+# Subtest: tagsToVibe: unknown genres return null (no signal, not a guess)
+ok 3 - tagsToVibe: unknown genres return null (no signal, not a guess)
+  ---
+  duration_ms: 0.245736
+  type: 'test'
+  ...
+# Subtest: tagsToVibe: most specific genre wins — post-rock is not rock
+ok 4 - tagsToVibe: most specific genre wins — post-rock is not rock
+  ---
+  duration_ms: 0.633745
+  type: 'test'
+  ...
+# Subtest: tagsToVibe: caps moods at 4
+ok 5 - tagsToVibe: caps moods at 4
+  ---
+  duration_ms: 0.271715
+  type: 'test'
+  ...
+# Subtest: deriveCadence: ship-ish self-report drives decisive + act-freely
+ok 6 - deriveCadence: ship-ish self-report drives decisive + act-freely
+  ---
+  duration_ms: 0.791417
+  type: 'test'
+  ...
+# Subtest: deriveCadence: think-ish self-report slows pace + opens posture
+ok 7 - deriveCadence: think-ish self-report slows pace + opens posture
+  ---
+  duration_ms: 0.288049
+  type: 'test'
+  ...
+# Subtest: deriveCadence: music moves pace/posture/tone but never proactivity
+ok 8 - deriveCadence: music moves pace/posture/tone but never proactivity
+  ---
+  duration_ms: 0.178936
+  type: 'test'
+  ...
+# Subtest: deriveCadence: ambient music opens posture (spacious, exploratory)
+ok 9 - deriveCadence: ambient music opens posture (spacious, exploratory)
+  ---
+  duration_ms: 0.22847
+  type: 'test'
+  ...
+# Subtest: deriveCadence: no signals → all dials neutral
+ok 10 - deriveCadence: no signals → all dials neutral
+  ---
+  duration_ms: 1.25803
+  type: 'test'
+  ...
+# Subtest: deriveCadence: manual focus nudges proactivity only — never the other dials
+ok 11 - deriveCadence: manual focus nudges proactivity only — never the other dials
+  ---
+  duration_ms: 0.160151
+  type: 'test'
+  ...
+# Subtest: deriveCadence: scheduled focus (no focusManual) moves nothing — flavor only
+ok 12 - deriveCadence: scheduled focus (no focusManual) moves nothing — flavor only
+  ---
+  duration_ms: 0.069677
+  type: 'test'
+  ...
+# Subtest: deriveCadence: env.focus stays quiet when environment already moved three dials
+ok 13 - deriveCadence: env.focus stays quiet when environment already moved three dials
+  ---
+  duration_ms: 0.088696
+  type: 'test'
+  ...
+# Subtest: deriveCadence: env.focus is the weakest proactivity voice — git conflict overrides
+ok 14 - deriveCadence: env.focus is the weakest proactivity voice — git conflict overrides
+  ---
+  duration_ms: 0.099221
+  type: 'test'
+  ...
+# Subtest: detectPromptIntent: phrase cues classify, bare common words don't misfire
+ok 15 - detectPromptIntent: phrase cues classify, bare common words don't misfire
+  ---
+  duration_ms: 2.015532
+  type: 'test'
+  ...
+# Subtest: deriveCadence: ship intent from the prompt drives decisive + act-freely
+ok 16 - deriveCadence: ship intent from the prompt drives decisive + act-freely
+  ---
+  duration_ms: 0.104523
+  type: 'test'
+  ...
+# Subtest: deriveCadence: debug intent leads with hypotheses (low posture + proactivity)
+ok 17 - deriveCadence: debug intent leads with hypotheses (low posture + proactivity)
+  ---
+  duration_ms: 0.051761
+  type: 'test'
+  ...
+# Subtest: deriveCadence: review intent — slow + surface issues + don't apply (all three low)
+ok 18 - deriveCadence: review intent — slow + surface issues + don't apply (all three low)
+  ---
+  duration_ms: 0.057256
+  type: 'test'
+  ...
+# Subtest: deriveCadence: self-report outranks prompt intent — deliberate beats stray
+ok 19 - deriveCadence: self-report outranks prompt intent — deliberate beats stray
+  ---
+  duration_ms: 0.094648
+  type: 'test'
+  ...
+# Subtest: deriveCadence: prompt intent outranks git — typed word beats work-state read
+ok 20 - deriveCadence: prompt intent outranks git — typed word beats work-state read
+  ---
+  duration_ms: 0.061502
+  type: 'test'
+  ...
+# Subtest: computeTempo: a long considered prompt reads deliberate
+ok 21 - computeTempo: a long considered prompt reads deliberate
+  ---
+  duration_ms: 0.0892
+  type: 'test'
+  ...
+# Subtest: computeTempo: a tight burst of short prompts reads rapid
+ok 22 - computeTempo: a tight burst of short prompts reads rapid
+  ---
+  duration_ms: 0.06907
+  type: 'test'
+  ...
+# Subtest: computeTempo: a single short prompt isn't enough rhythm to call
+ok 23 - computeTempo: a single short prompt isn't enough rhythm to call
+  ---
+  duration_ms: 0.039052
+  type: 'test'
+  ...
+# Subtest: activityFrom: tempo only computed when opted in
+ok 24 - activityFrom: tempo only computed when opted in
+  ---
+  duration_ms: 0.158852
+  type: 'test'
+  ...
+# Subtest: deriveCadence: rapid tempo lifts pace, considered lowers it
+ok 25 - deriveCadence: rapid tempo lifts pace, considered lowers it
+  ---
+  duration_ms: 0.057459
+  type: 'test'
+  ...
+# Subtest: providerEnabled: truthy values opt in, falsy/empty stay off
+ok 26 - providerEnabled: truthy values opt in, falsy/empty stay off
+  ---
+  duration_ms: 0.07818
+  type: 'test'
+  ...
+# Subtest: readCreds: needs both refreshToken and clientId, else null (opt-in + complete)
+ok 27 - readCreds: needs both refreshToken and clientId, else null (opt-in + complete)
+  ---
+  duration_ms: 0.084507
+  type: 'test'
+  ...
+# Subtest: generatePkce: verifier in range, challenge is url-safe S256
+ok 28 - generatePkce: verifier in range, challenge is url-safe S256
+  ---
+  duration_ms: 0.652731
+  type: 'test'
+  ...
+# Subtest: buildAuthorizeUrl: carries PKCE params and the loopback redirect
+ok 29 - buildAuthorizeUrl: carries PKCE params and the loopback redirect
+  ---
+  duration_ms: 0.324113
+  type: 'test'
+  ...
+# Subtest: parseTokenResponse: pulls a refresh token, null on anything else
+ok 30 - parseTokenResponse: pulls a refresh token, null on anything else
+  ---
+  duration_ms: 0.064921
+  type: 'test'
+  ...
+# Subtest: moonPhase: reference new moon reads new, two weeks on reads full
+ok 31 - moonPhase: reference new moon reads new, two weeks on reads full
+  ---
+  duration_ms: 0.17033
+  type: 'test'
+  ...
+# Subtest: getEsotericSignal: null until opted in; moon needs no network
+ok 32 - getEsotericSignal: null until opted in; moon needs no network
+  ---
+  duration_ms: 0.158077
+  type: 'test'
+  ...
+# Subtest: render: esoteric moon phase surfaces as flavor, moves no dial
+ok 33 - render: esoteric moon phase surfaces as flavor, moves no dial
+  ---
+  duration_ms: 0.238584
+  type: 'test'
+  ...
+# Subtest: applyOverrides: a pin wins, un-pinned dials stay inferred
+ok 34 - applyOverrides: a pin wins, un-pinned dials stay inferred
+  ---
+  duration_ms: 0.086842
+  type: 'test'
+  ...
+# Subtest: applyOverrides: no overrides → unchanged, nothing pinned
+ok 35 - applyOverrides: no overrides → unchanged, nothing pinned
+  ---
+  duration_ms: 0.088645
+  type: 'test'
+  ...
+# Subtest: resolveDialLevel: accepts rendered dial words as well as levels
+ok 36 - resolveDialLevel: accepts rendered dial words as well as levels
+  ---
+  duration_ms: 0.082232
+  type: 'test'
+  ...
+# Subtest: resolveProjectPins: exact directory match applies its pins
+ok 37 - resolveProjectPins: exact directory match applies its pins
+  ---
+  duration_ms: 0.263483
+  type: 'test'
+  ...
+# Subtest: resolveProjectPins: a pin on the repo root applies in subdirectories
+ok 38 - resolveProjectPins: a pin on the repo root applies in subdirectories
+  ---
+  duration_ms: 0.076913
+  type: 'test'
+  ...
+# Subtest: resolveProjectPins: deepest matching directory wins per dial, shallower still contributes
+ok 39 - resolveProjectPins: deepest matching directory wins per dial, shallower still contributes
+  ---
+  duration_ms: 0.198259
+  type: 'test'
+  ...
+# Subtest: resolveProjectPins: prefix without a path boundary is NOT a match
+ok 40 - resolveProjectPins: prefix without a path boundary is NOT a match
+  ---
+  duration_ms: 0.158789
+  type: 'test'
+  ...
+# Subtest: resolveProjectPins: garbled config reads as no pins, dial words still resolve
+ok 41 - resolveProjectPins: garbled config reads as no pins, dial words still resolve
+  ---
+  duration_ms: 0.095029
+  type: 'test'
+  ...
+# Subtest: mergeOverrideLayers: global < project < env, sources track who won
+ok 42 - mergeOverrideLayers: global < project < env, sources track who won
+  ---
+  duration_ms: 0.186355
+  type: 'test'
+  ...
+# Subtest: mergeOverrideLayers: empty layers pin nothing
+ok 43 - mergeOverrideLayers: empty layers pin nothing
+  ---
+  duration_ms: 0.099084
+  type: 'test'
+  ...
+# Subtest: project-pinned proactivity=high counts as shipping authority for the stop hook
+ok 44 - project-pinned proactivity=high counts as shipping authority for the stop hook
+  ---
+  duration_ms: 0.464827
+  type: 'test'
+  ...
+# Subtest: environment: late night gently lowers pace
+ok 45 - environment: late night gently lowers pace
+  ---
+  duration_ms: 0.060257
+  type: 'test'
+  ...
+# Subtest: environment: weekend warms the tone
+ok 46 - environment: weekend warms the tone
+  ---
+  duration_ms: 0.03594
+  type: 'test'
+  ...
+# Subtest: environment is overridden by a stronger signal — 'shipping' beats 'it's late'
+ok 47 - environment is overridden by a stronger signal — 'shipping' beats 'it's late'
+  ---
+  duration_ms: 0.04103
+  type: 'test'
+  ...
+# Subtest: environment: busy machine raises pace and posture (something's running)
+ok 48 - environment: busy machine raises pace and posture (something's running)
+  ---
+  duration_ms: 0.042924
+  type: 'test'
+  ...
+# Subtest: environment: busy machine is overridden by a stronger signal — 'thinking' beats load
+ok 49 - environment: busy machine is overridden by a stronger signal — 'thinking' beats load
+  ---
+  duration_ms: 0.052834
+  type: 'test'
+  ...
+# Subtest: activityFrom: captures prompt length and minutes since prior prompt
+ok 50 - activityFrom: captures prompt length and minutes since prior prompt
+  ---
+  duration_ms: 0.095745
+  type: 'test'
+  ...
+# Subtest: activityFrom: first prompt has length but no gap
+ok 51 - activityFrom: first prompt has length but no gap
+  ---
+  duration_ms: 0.051661
+  type: 'test'
+  ...
+# Subtest: activity: returning from a break lowers pace
+ok 52 - activity: returning from a break lowers pace
+  ---
+  duration_ms: 0.080454
+  type: 'test'
+  ...
+# Subtest: git nudges: flow-state commits drive pace, conflict lowers proactivity
+ok 53 - git nudges: flow-state commits drive pace, conflict lowers proactivity
+  ---
+  duration_ms: 0.122634
+  type: 'test'
+  ...
+# Subtest: git nudges: flow state (streak + clean) raises proactivity alongside pace
+ok 54 - git nudges: flow state (streak + clean) raises proactivity alongside pace
+  ---
+  duration_ms: 0.059534
+  type: 'test'
+  ...
+# Subtest: git nudges: quiet clean repo leaves dials neutral
+ok 55 - git nudges: quiet clean repo leaves dials neutral
+  ---
+  duration_ms: 0.052873
+  type: 'test'
+  ...
+# Subtest: git nudges: self-report outranks git — 'shipping' beats mid-conflict
+ok 56 - git nudges: self-report outranks git — 'shipping' beats mid-conflict
+  ---
+  duration_ms: 0.04314
+  type: 'test'
+  ...
+# Subtest: git renders a clean tree distinctly
+ok 57 - git renders a clean tree distinctly
+  ---
+  duration_ms: 0.085467
+  type: 'test'
+  ...
+# Subtest: environment machine vitals render only when noteworthy
+ok 58 - environment machine vitals render only when noteworthy
+  ---
+  duration_ms: 0.1203
+  type: 'test'
+  ...
+# Subtest: environment: focus renders as flavor and does NOT move dials
+ok 59 - environment: focus renders as flavor and does NOT move dials
+  ---
+  duration_ms: 0.058718
+  type: 'test'
+  ...
+# Subtest: environment: focus off or unknown renders nothing
+ok 60 - environment: focus off or unknown renders nothing
+  ---
+  duration_ms: 0.071458
+  type: 'test'
+  ...
+# Subtest: render: quotes untrusted signal text
+ok 61 - render: quotes untrusted signal text
+  ---
+  duration_ms: 0.237193
+  type: 'test'
+  ...
+# Subtest: render: intent and typing tempo surface in the block
+ok 62 - render: intent and typing tempo surface in the block
+  ---
+  duration_ms: 0.092169
+  type: 'test'
+  ...
+# Subtest: buildReframe: always defers to the user's literal words
+ok 63 - buildReframe: always defers to the user's literal words
+  ---
+  duration_ms: 0.072571
+  type: 'test'
+  ...
+# Subtest: buildReframe: all-neutral cadence still produces a defer-safe lens
+ok 64 - buildReframe: all-neutral cadence still produces a defer-safe lens
+  ---
+  duration_ms: 0.036551
+  type: 'test'
+  ...
+# Subtest: renderSignalsTable: absent signals report a reason, never vanish
+ok 65 - renderSignalsTable: absent signals report a reason, never vanish
+  ---
+  duration_ms: 0.415738
+  type: 'test'
+  ...
+# Subtest: renderSignalsTable: values hidden by render thresholds are shown and annotated
+ok 66 - renderSignalsTable: values hidden by render thresholds are shown and annotated
+  ---
+  duration_ms: 0.184537
+  type: 'test'
+  ...
+# Subtest: renderSignalsTable: focus row is tri-state on darwin, macOS-only elsewhere
+ok 67 - renderSignalsTable: focus row is tri-state on darwin, macOS-only elsewhere
+  ---
+  duration_ms: 0.329684
+  type: 'test'
+  ...
+# Subtest: renderSignalsTable: battery renders real values on linux (sysfs-backed)
+ok 68 - renderSignalsTable: battery renders real values on linux (sysfs-backed)
+  ---
+  duration_ms: 0.240894
+  type: 'test'
+  ...
+# Subtest: renderSignalsTable: self_report shows remaining TTL
+ok 69 - renderSignalsTable: self_report shows remaining TTL
+  ---
+  duration_ms: 0.121237
+  type: 'test'
+  ...
+# Subtest: renderSignalsTable: intent and typing-tempo rows reflect opt-in state
+ok 70 - renderSignalsTable: intent and typing-tempo rows reflect opt-in state
+  ---
+  duration_ms: 0.146573
+  type: 'test'
+  ...
+# Subtest: isSoftHandoff: catches permission-seeking endings
+ok 71 - isSoftHandoff: catches permission-seeking endings
+  ---
+  duration_ms: 0.196298
+  type: 'test'
+  ...
+# Subtest: decideStop: shipping self-report blocks a soft handoff
+ok 72 - decideStop: shipping self-report blocks a soft handoff
+  ---
+  duration_ms: 0.208897
+  type: 'test'
+  ...
+# Subtest: decideStop: does not block without explicit ship authority
+ok 73 - decideStop: does not block without explicit ship authority
+  ---
+  duration_ms: 0.057275
+  type: 'test'
+  ...
+# Subtest: decideStop: avoids recursive Stop-hook blocks
+ok 74 - decideStop: avoids recursive Stop-hook blocks
+  ---
+  duration_ms: 0.04136
+  type: 'test'
+  ...
+# Subtest: music: player AppleScript compiles and runs (the -2741/-2740 regressions)
+ok 75 - music: player AppleScript compiles and runs (the -2741/-2740 regressions) # SKIP macOS-only
+  ---
+  duration_ms: 0.024344
+  type: 'test'
+  ...
+# Subtest: music: player script template contains no dynamic tell target
+ok 76 - music: player script template contains no dynamic tell target
+  ---
+  duration_ms: 0.36477
+  type: 'test'
+  ...
+# Subtest: music: parsePlayerctlOutput reads a playing MPRIS line
+ok 77 - music: parsePlayerctlOutput reads a playing MPRIS line
+  ---
+  duration_ms: 0.233972
+  type: 'test'
+  ...
+# Subtest: music: parsePlayerctlOutput treats paused/stopped/empty/garbage as nothing playing
+ok 78 - music: parsePlayerctlOutput treats paused/stopped/empty/garbage as nothing playing
+  ---
+  duration_ms: 0.094431
+  type: 'test'
+  ...
+# Subtest: environment: parsePowerSupply — discharging laptop reads unplugged with pct
+ok 79 - environment: parsePowerSupply — discharging laptop reads unplugged with pct
+  ---
+  duration_ms: 0.286885
+  type: 'test'
+  ...
+# Subtest: environment: parsePowerSupply — AC adapter state is authoritative
+ok 80 - environment: parsePowerSupply — AC adapter state is authoritative
+  ---
+  duration_ms: 0.179599
+  type: 'test'
+  ...
+# Subtest: environment: parsePowerSupply — desktop/unknown degrades to no signal
+ok 81 - environment: parsePowerSupply — desktop/unknown degrades to no signal
+  ---
+  duration_ms: 0.134981
+  type: 'test'
+  ...
+# Subtest: environment: getFocus resolves to a tri-state without throwing
+ok 82 - environment: getFocus resolves to a tri-state without throwing # SKIP macOS-only
+  ---
+  duration_ms: 0.023424
+  type: 'test'
+  ...
+# Subtest: environment: getFocusDetail agrees with getFocus; manual implies focus
+ok 83 - environment: getFocusDetail agrees with getFocus; manual implies focus # SKIP macOS-only
+  ---
+  duration_ms: 0.019662
+  type: 'test'
+  ...
+# Subtest: scheduleActive: inside an enabled window
+ok 84 - scheduleActive: inside an enabled window
+  ---
+  duration_ms: 0.365624
+  type: 'test'
+  ...
+# Subtest: scheduleActive: window wrapping midnight (22:00–07:00)
+ok 85 - scheduleActive: window wrapping midnight (22:00–07:00)
+  ---
+  duration_ms: 0.144444
+  type: 'test'
+  ...
+# Subtest: scheduleActive: disabled trigger and junk shapes read as not active
+ok 86 - scheduleActive: disabled trigger and junk shapes read as not active
+  ---
+  duration_ms: 0.114952
+  type: 'test'
+  ...
+# Subtest: posttool shouldCheck: only git-ish Bash commands warrant a look
+ok 87 - posttool shouldCheck: only git-ish Bash commands warrant a look
+  ---
+  duration_ms: 1.219565
+  type: 'test'
+  ...
+# Subtest: posttool refineContext: speaks only on conflict-state transitions
+ok 88 - posttool refineContext: speaks only on conflict-state transitions
+  ---
+  duration_ms: 0.259102
+  type: 'test'
+  ...
+# Subtest: posttool refineContext: injected text defers to the user's words
+ok 89 - posttool refineContext: injected text defers to the user's words
+  ---
+  duration_ms: 0.088057
+  type: 'test'
+  ...
+# Subtest: posttool isThrashCommand: reset --hard and true force-push, not safe ones
+ok 90 - posttool isThrashCommand: reset --hard and true force-push, not safe ones
+  ---
+  duration_ms: 0.248832
+  type: 'test'
+  ...
+# Subtest: posttool refineThrash: speaks once on the streak edge, then stays quiet
+ok 91 - posttool refineThrash: speaks once on the streak edge, then stays quiet
+  ---
+  duration_ms: 0.151673
+  type: 'test'
+  ...
+# Subtest: readPaused: only an explicit true pauses — junk shapes stay live
+ok 92 - readPaused: only an explicit true pauses — junk shapes stay live
+  ---
+  duration_ms: 0.053808
+  type: 'test'
+  ...
+# Subtest: composeHint: paused says so to the user, in one legible line
+ok 93 - composeHint: paused says so to the user, in one legible line
+  ---
+  duration_ms: 0.091289
+  type: 'test'
+  ...
+# Subtest: composeHint: music alone is a signal — doesn't trigger the firstRun 'hasn't heard' message
+ok 94 - composeHint: music alone is a signal — doesn't trigger the firstRun 'hasn't heard' message
+  ---
+  duration_ms: 0.053101
+  type: 'test'
+  ...
+# Subtest: composeHint: nudges to refresh when the self-report is about to expire
+ok 95 - composeHint: nudges to refresh when the self-report is about to expire
+  ---
+  duration_ms: 0.104156
+  type: 'test'
+  ...
+# Subtest: posttool isTestCommand: runners yes, incidental 'test' no
+ok 96 - posttool isTestCommand: runners yes, incidental 'test' no
+  ---
+  duration_ms: 0.321377
+  type: 'test'
+  ...
+# Subtest: posttool testsFailedFrom: counts beat markers, unreadable is undefined
+ok 97 - posttool testsFailedFrom: counts beat markers, unreadable is undefined
+  ---
+  duration_ms: 0.914172
+  type: 'test'
+  ...
+# Subtest: posttool refineTests: speaks only on the failing edge, both directions
+ok 98 - posttool refineTests: speaks only on the failing edge, both directions
+  ---
+  duration_ms: 0.16518
+  type: 'test'
+  ...
+# Subtest: weatherCacheFresh: same location within TTL only
+ok 99 - weatherCacheFresh: same location within TTL only
+  ---
+  duration_ms: 0.204591
+  type: 'test'
+  ...
+# Subtest: renderSignalsTable: wifi row is opt-in tri-state on darwin
+ok 100 - renderSignalsTable: wifi row is opt-in tri-state on darwin
+  ---
+  duration_ms: 0.374694
+  type: 'test'
+  ...
+# Subtest: parseIcs: unfolds lines, keeps simple events, skips RRULE and all-day
+ok 101 - parseIcs: unfolds lines, keeps simple events, skips RRULE and all-day
+  ---
+  duration_ms: 13.873663
+  type: 'test'
+  ...
+# Subtest: parseIcs: SUMMARY escapes unescaped, garbage returns empty not throw
+ok 102 - parseIcs: SUMMARY escapes unescaped, garbage returns empty not throw
+  ---
+  duration_ms: 0.330019
+  type: 'test'
+  ...
+# Subtest: nextEvent: nearest future start within lookahead; past and in-progress ignored
+ok 103 - nextEvent: nearest future start within lookahead; past and in-progress ignored
+  ---
+  duration_ms: 0.214577
+  type: 'test'
+  ...
+# Subtest: calendarCacheFresh: same feed within TTL only (mirrors the weather cache)
+ok 104 - calendarCacheFresh: same feed within TTL only (mirrors the weather cache)
+  ---
+  duration_ms: 0.1132
+  type: 'test'
+  ...
+# Subtest: calendarConfig: accepts url string or { ics, titles }, rejects the rest
+ok 105 - calendarConfig: accepts url string or { ics, titles }, rejects the rest
+  ---
+  duration_ms: 0.223387
+  type: 'test'
+  ...
+# Subtest: deriveCadence: imminent calendar event moves pace/posture but never tone/proactivity
+ok 106 - deriveCadence: imminent calendar event moves pace/posture but never tone/proactivity
+  ---
+  duration_ms: 0.080112
+  type: 'test'
+  ...
+# Subtest: deriveCadence: a non-imminent event moves nothing
+ok 107 - deriveCadence: a non-imminent event moves nothing
+  ---
+  duration_ms: 0.050341
+  type: 'test'
+  ...
+# Subtest: deriveCadence: self-report outranks the calendar — 'thinking' beats the clock
+ok 108 - deriveCadence: self-report outranks the calendar — 'thinking' beats the clock
+  ---
+  duration_ms: 0.049575
+  type: 'test'
+  ...
+# Subtest: deriveCadence: calendar deadline outranks the soundtrack on pace
+ok 109 - deriveCadence: calendar deadline outranks the soundtrack on pace
+  ---
+  duration_ms: 0.041345
+  type: 'test'
+  ...
+# Subtest: render: calendar line is minutes-only unless a title was opted in
+ok 110 - render: calendar line is minutes-only unless a title was opted in
+  ---
+  duration_ms: 0.116712
+  type: 'test'
+  ...
+# Subtest: renderSignalsTable: calendar row never vanishes — off, quiet, or the value
+ok 111 - renderSignalsTable: calendar row never vanishes — off, quiet, or the value
+  ---
+  duration_ms: 0.21862
+  type: 'test'
+  ...
+# Subtest: buildReframe: lit boards license answering in kind
+ok 112 - buildReframe: lit boards license answering in kind
+  ---
+  duration_ms: 0.063246
+  type: 'test'
+  ...
+# Subtest: buildReframe: neutral board stays near-silent, no register instruction
+ok 113 - buildReframe: neutral board stays near-silent, no register instruction
+  ---
+  duration_ms: 0.040865
+  type: 'test'
+  ...
+# Subtest: buildReframe: defer clause is final and covers register too
+ok 114 - buildReframe: defer clause is final and covers register too
+  ---
+  duration_ms: 0.09599
+  type: 'test'
+  ...
+# Subtest: mcp initialize: echoes a supported protocolVersion, falls back on unknown
+ok 115 - mcp initialize: echoes a supported protocolVersion, falls back on unknown
+  ---
+  duration_ms: 0.340937
+  type: 'test'
+  ...
+# Subtest: mcp resources/list: user-state (text) and envelope (json), nothing else
+ok 116 - mcp resources/list: user-state (text) and envelope (json), nothing else
+  ---
+  duration_ms: 0.067424
+  type: 'test'
+  ...
+# Subtest: mcp resources/read: returns the rendered block; envelope is parseable JSON; unknown URI is -32002
+ok 117 - mcp resources/read: returns the rendered block; envelope is parseable JSON; unknown URI is -32002
+  ---
+  duration_ms: 0.355205
+  type: 'test'
+  ...
+# Subtest: mcp tools: get_user_state takes no arguments and returns the block as text
+ok 118 - mcp tools: get_user_state takes no arguments and returns the block as text
+  ---
+  duration_ms: 0.183149
+  type: 'test'
+  ...
+# Subtest: mcp paused: honest paused text on both surfaces, no collection at all
+ok 119 - mcp paused: honest paused text on both surfaces, no collection at all
+  ---
+  duration_ms: 0.231524
+  type: 'test'
+  ...
+# Subtest: mcp empty room: a requested read answers honestly, never with empty contents
+ok 120 - mcp empty room: a requested read answers honestly, never with empty contents
+  ---
+  duration_ms: 0.251044
+  type: 'test'
+  ...
+# Subtest: mcp protocol edges: notifications stay silent, unknown method -32601, parse error -32700
+ok 121 - mcp protocol edges: notifications stay silent, unknown method -32601, parse error -32700
+  ---
+  duration_ms: 0.218489
+  type: 'test'
+  ...
+# Subtest: mcp batch: legacy JSON-RPC batch arrays unwrap to per-message responses
+ok 122 - mcp batch: legacy JSON-RPC batch arrays unwrap to per-message responses
+  ---
+  duration_ms: 0.109376
+  type: 'test'
+  ...
+# Subtest: mcp fail-silent: a throwing collection still answers the request
+ok 123 - mcp fail-silent: a throwing collection still answers the request
+  ---
+  duration_ms: 0.168657
+  type: 'test'
+  ...
+# {"systemMessage":"cadence: on, but it hasn't heard from you — try `cadence start` (or just `cadence report \\"deep work\\"`)"}
+# Subtest: mcp e2e: spawned server speaks pure JSON-RPC and exits 0 on stdin close
+ok 124 - mcp e2e: spawned server speaks pure JSON-RPC and exits 0 on stdin close
+  ---
+  duration_ms: 91.199802
+  type: 'test'
+  ...
+# Subtest: envelope: default prints the exact injected block; own cwd, bounded budget
+ok 125 - envelope: default prints the exact injected block; own cwd, bounded budget
+  ---
+  duration_ms: 0.59198
+  type: 'test'
+  ...
+# Subtest: envelope --json: structured StateWithCadence, parseable from stdout
+ok 126 - envelope --json: structured StateWithCadence, parseable from stdout
+  ---
+  duration_ms: 0.240077
+  type: 'test'
+  ...
+# Subtest: envelope paused: honest one-line notice, no collection at all, exit 0
+ok 127 - envelope paused: honest one-line notice, no collection at all, exit 0
+  ---
+  duration_ms: 0.215666
+  type: 'test'
+  ...
+# Subtest: envelope empty room: NO stdout, exit 0 — empty means inject nothing
+ok 128 - envelope empty room: NO stdout, exit 0 — empty means inject nothing
+  ---
+  duration_ms: 0.133265
+  type: 'test'
+  ...
+# Subtest: envelope fail-silent: a throwing collection prints nothing and still exits 0
+ok 129 - envelope fail-silent: a throwing collection prints nothing and still exits 0
+  ---
+  duration_ms: 0.133606
+  type: 'test'
+  ...
+# Subtest: envelope usage error: unknown flag fails loudly on stderr, exit 1, no stdout
+ok 130 - envelope usage error: unknown flag fails loudly on stderr, exit 1, no stdout
+  ---
+  duration_ms: 0.082428
+  type: 'test'
+  ...
+# Subtest: fader: thumbs land at deterministic indices; pinned uses ◆
+ok 131 - fader: thumbs land at deterministic indices; pinned uses ◆
+  ---
+  duration_ms: 0.10463
+  type: 'test'
+  ...
+# Subtest: renderInstrument: pinned dial shows word* + ◆, unpinned stay inferred (inject.ts convention)
+ok 132 - renderInstrument: pinned dial shows word* + ◆, unpinned stay inferred (inject.ts convention)
+  ---
+  duration_ms: 0.636569
+  type: 'test'
+  ...
+# Subtest: renderInstrument: live meters use shared formatters; absent show dormant glyph + reason
+ok 133 - renderInstrument: live meters use shared formatters; absent show dormant glyph + reason
+  ---
+  duration_ms: 0.364396
+  type: 'test'
+  ...
+# Subtest: renderInstrument: reframe wraps to width and keeps the literal-words deferral
+ok 134 - renderInstrument: reframe wraps to width and keeps the literal-words deferral
+  ---
+  duration_ms: 0.251419
+  type: 'test'
+  ...
+# Subtest: renderInstrument: paused frame swaps the dials for the banner
+ok 135 - renderInstrument: paused frame swaps the dials for the banner
+  ---
+  duration_ms: 0.09161
+  type: 'test'
+  ...
+# Subtest: shared formatters: signals table renders musicValue/reportValue/gitValue verbatim
+ok 136 - shared formatters: signals table renders musicValue/reportValue/gitValue verbatim
+  ---
+  duration_ms: 0.124056
+  type: 'test'
+  ...
+# Subtest: bare cadence piped (non-TTY): static output, no alt-screen escapes
+ok 137 - bare cadence piped (non-TTY): static output, no alt-screen escapes
+  ---
+  duration_ms: 66.314144
+  type: 'test'
+  ...
+# Subtest: deriveCadenceTraced: parity — traced cadence equals deriveCadence
+ok 138 - deriveCadenceTraced: parity — traced cadence equals deriveCadence
+  ---
+  duration_ms: 0.29087
+  type: 'test'
+  ...
+# Subtest: deriveCadenceTraced: attribution — last trace entry per dial is the effective nudge
+ok 139 - deriveCadenceTraced: attribution — last trace entry per dial is the effective nudge
+  ---
+  duration_ms: 0.143594
+  type: 'test'
+  ...
+# Subtest: detectCues: phrase cues fire, incidental words don't
+ok 140 - detectCues: phrase cues fire, incidental words don't
+  ---
+  duration_ms: 1.132313
+  type: 'test'
+  ...
+# Subtest: detectCues: brevity and expansion cues
+ok 141 - detectCues: brevity and expansion cues
+  ---
+  duration_ms: 0.120768
+  type: 'test'
+  ...
+# Subtest: promptFeatures: bucket boundaries mirror activity's SHORT/LONG thresholds
+ok 142 - promptFeatures: bucket boundaries mirror activity's SHORT/LONG thresholds
+  ---
+  duration_ms: 0.132491
+  type: 'test'
+  ...
+# Subtest: promptFeatures: intent passthrough, derived only — never the words
+ok 143 - promptFeatures: intent passthrough, derived only — never the words
+  ---
+  duration_ms: 0.071012
+  type: 'test'
+  ...
+# Subtest: scorePair: lens said slow, next words said hurry → disagree; long follow-up → agree
+ok 144 - scorePair: lens said slow, next words said hurry → disagree; long follow-up → agree
+  ---
+  duration_ms: 0.177153
+  type: 'test'
+  ...
+# Subtest: scorePair: pinned dials are never graded — pins are user authority
+ok 145 - scorePair: pinned dials are never graded — pins are user authority
+  ---
+  duration_ms: 0.062194
+  type: 'test'
+  ...
+# Subtest: scorePair: cue against a medium dial is an uncaptured pull, not a disagreement
+ok 146 - scorePair: cue against a medium dial is an uncaptured pull, not a disagreement
+  ---
+  duration_ms: 0.076868
+  type: 'test'
+  ...
+# Subtest: pairEntries: same sitting only — session match and ≤30 min gap
+ok 147 - pairEntries: same sitting only — session match and ≤30 min gap
+  ---
+  duration_ms: 0.106892
+  type: 'test'
+  ...
+# Subtest: aggregateByRule: disagreement lands on the effective nudge
+ok 148 - aggregateByRule: disagreement lands on the effective nudge
+  ---
+  duration_ms: 0.294325
+  type: 'test'
+  ...
+# Subtest: pruneEntries: 600 in → exactly the newest 500 out, order preserved
+ok 149 - pruneEntries: 600 in → exactly the newest 500 out, order preserved
+  ---
+  duration_ms: 0.951675
+  type: 'test'
+  ...
+# Subtest: renderTuneReport: headline counts, contested rule, and the honesty footer
+ok 150 - renderTuneReport: headline counts, contested rule, and the honesty footer
+  ---
+  duration_ms: 0.874126
+  type: 'test'
+  ...
+# Subtest: hook integration: tuning on logs one derived entry; off leaves no file
+ok 151 - hook integration: tuning on logs one derived entry; off leaves no file
+  ---
+  duration_ms: 119.879465
+  type: 'test'
+  ...
+# Subtest: dj classifyUri: track queues, playlist/album switch context, junk rejected
+ok 152 - dj classifyUri: track queues, playlist/album switch context, junk rejected
+  ---
+  duration_ms: 0.448039
+  type: 'test'
+  ...
+# Subtest: dj readDjMappings: tri-state honesty — absent/false/empty all read as off
+ok 153 - dj readDjMappings: tri-state honesty — absent/false/empty all read as off
+  ---
+  duration_ms: 0.17598
+  type: 'test'
+  ...
+# Subtest: dj readDjMappings: only spotify track/playlist/album URIs survive validation
+ok 154 - dj readDjMappings: only spotify track/playlist/album URIs survive validation
+  ---
+  duration_ms: 0.162828
+  type: 'test'
+  ...
+# Subtest: dj decideDjAction: unmapped event → skip, never acts
+ok 155 - dj decideDjAction: unmapped event → skip, never acts
+  ---
+  duration_ms: 0.144571
+  type: 'test'
+  ...
+# Subtest: dj decideDjAction: nothing playing → skip — never starts audio
+ok 156 - dj decideDjAction: nothing playing → skip — never starts audio
+  ---
+  duration_ms: 0.159913
+  type: 'test'
+  ...
+# Subtest: dj decideDjAction: cooldown gates with injected clock, acts past it
+ok 157 - dj decideDjAction: cooldown gates with injected clock, acts past it
+  ---
+  duration_ms: 0.123846
+  type: 'test'
+  ...
+# Subtest: dj decideDjAction: mapped context already playing → skip; different context acts
+ok 158 - dj decideDjAction: mapped context already playing → skip; different context acts
+  ---
+  duration_ms: 0.092431
+  type: 'test'
+  ...
+# Subtest: dj djEventForTransitions: conflict beats tests beats thrash, edges map by direction
+ok 159 - dj djEventForTransitions: conflict beats tests beats thrash, edges map by direction
+  ---
+  duration_ms: 0.087534
+  type: 'test'
+  ...
+# Subtest: dj ship trigger: SHIP_PATTERN matches the same strings stop.ts blocked on (regression lock)
+ok 160 - dj ship trigger: SHIP_PATTERN matches the same strings stop.ts blocked on (regression lock)
+  ---
+  duration_ms: 0.27848
+  type: 'test'
+  ...
+# Subtest: dj scopes: readCreds passes scopes through; hasDjScopes fails closed
+ok 161 - dj scopes: readCreds passes scopes through; hasDjScopes fails closed
+  ---
+  duration_ms: 0.154847
+  type: 'test'
+  ...
+# Subtest: dj buildAuthorizeUrl: scope carries DJ_SCOPES when passed, READ_SCOPES by default
+ok 162 - dj buildAuthorizeUrl: scope carries DJ_SCOPES when passed, READ_SCOPES by default
+  ---
+  duration_ms: 0.254227
+  type: 'test'
+  ...
+# Subtest: dj playerStateFrom: shapes /me/player JSON, missing fields degrade
+ok 163 - dj playerStateFrom: shapes /me/player JSON, missing fields degrade
+  ---
+  duration_ms: 0.887838
+  type: 'test'
+  ...
+# Subtest: readProviders: pulls the providers block, missing/garbled reads as empty
+ok 164 - readProviders: pulls the providers block, missing/garbled reads as empty
+  ---
+  duration_ms: 0.070154
+  type: 'test'
+  ...
+# Subtest: providerSetting: raw setting when on, undefined when off (tri-state honesty)
+ok 165 - providerSetting: raw setting when on, undefined when off (tri-state honesty)
+  ---
+  duration_ms: 0.050442
+  type: 'test'
+  ...
+# Subtest: cli report: writes the self-report, prints it back with TTL, clears it
+ok 166 - cli report: writes the self-report, prints it back with TTL, clears it
+  ---
+  duration_ms: 255.734796
+  type: 'test'
+  ...
+# Subtest: cli set/unset: pins persist to config.json; bad input exits non-zero
+ok 167 - cli set/unset: pins persist to config.json; bad input exits non-zero
+  ---
+  duration_ms: 454.036544
+  type: 'test'
+  ...
+# Subtest: cli enable/disable: opt-in registry round-trips; unknown signal exits 1
+ok 168 - cli enable/disable: opt-in registry round-trips; unknown signal exits 1
+  ---
+  duration_ms: 249.76861
+  type: 'test'
+  ...
+# Subtest: cli pause/resume: the kill switch toggles the flag and the bare readout
+ok 169 - cli pause/resume: the kill switch toggles the flag and the bare readout
+  ---
+  duration_ms: 171.814709
+  type: 'test'
+  ...
+# Subtest: cli set-location: opts into weather, rejects non-numeric coordinates
+ok 170 - cli set-location: opts into weather, rejects non-numeric coordinates
+  ---
+  duration_ms: 128.117592
+  type: 'test'
+  ...
+# Subtest: cli test: renders the exact injected block end-to-end (envelope → render)
+ok 171 - cli test: renders the exact injected block end-to-end (envelope → render)
+  ---
+  duration_ms: 134.681821
+  type: 'test'
+  ...
+# Subtest: cli envelope e2e: prints the injectable room on any platform; paused is honest
+ok 172 - cli envelope e2e: prints the injectable room on any platform; paused is honest
+  ---
+  duration_ms: 397.820999
+  type: 'test'
+  ...
+# Subtest: cli unknown command: exits 1 and points at help
+ok 173 - cli unknown command: exits 1 and points at help
+  ---
+  duration_ms: 58.805079
+  type: 'test'
+  ...
+# Subtest: decideStop: a running background task suppresses the block (never interrupt work)
+ok 174 - decideStop: a running background task suppresses the block (never interrupt work)
+  ---
+  duration_ms: 0.249801
+  type: 'test'
+  ...
+# Subtest: decideStop: a user-pinned posture=high is shipping authority on its own
+ok 175 - decideStop: a user-pinned posture=high is shipping authority on its own
+  ---
+  duration_ms: 0.091313
+  type: 'test'
+  ...
+# Subtest: decideStop: a user-pinned proactivity=high is shipping authority on its own
+ok 176 - decideStop: a user-pinned proactivity=high is shipping authority on its own
+  ---
+  duration_ms: 0.050977
+  type: 'test'
+  ...
+# Subtest: decideStop: high dials that were INFERRED (not pinned) are not authority
+ok 177 - decideStop: high dials that were INFERRED (not pinned) are not authority
+  ---
+  duration_ms: 0.04088
+  type: 'test'
+  ...
+# Subtest: decideStop: authority present but a decisive ending is not a handoff → no block
+ok 178 - decideStop: authority present but a decisive ending is not a handoff → no block
+  ---
+  duration_ms: 0.057975
+  type: 'test'
+  ...
+# Subtest: isSoftHandoff: passive offers and empty/decisive endings
+ok 179 - isSoftHandoff: passive offers and empty/decisive endings
+  ---
+  duration_ms: 0.053342
+  type: 'test'
+  ...
+# Subtest: stop hook e2e: a live shipping self-report blocks a soft handoff
+ok 180 - stop hook e2e: a live shipping self-report blocks a soft handoff
+  ---
+  duration_ms: 59.884434
+  type: 'test'
+  ...
+# Subtest: stop hook e2e: nothing to block on stays silent (no self-report, no pins)
+ok 181 - stop hook e2e: nothing to block on stays silent (no self-report, no pins)
+  ---
+  duration_ms: 46.287004
+  type: 'test'
+  ...
+# Subtest: posttool e2e: the tests-failing edge fires once, then the passing edge releases it
+ok 182 - posttool e2e: the tests-failing edge fires once, then the passing edge releases it
+  ---
+  duration_ms: 3196.599517
+  type: 'test'
+  ...
+# Subtest: posttool e2e: the merge-conflict edge is read straight off git
+ok 183 - posttool e2e: the merge-conflict edge is read straight off git
+  ---
+  duration_ms: 1862.224571
+  type: 'test'
+  ...
+# Subtest: posttool e2e: stays silent when the command can't change the read, or it's not a repo
+ok 184 - posttool e2e: stays silent when the command can't change the read, or it's not a repo
+  ---
+  duration_ms: 1694.520808
+  type: 'test'
+  ...
+# Subtest: detectCues: tone register cues — anchored complaints only
+ok 185 - detectCues: tone register cues — anchored complaints only
+  ---
+  duration_ms: 0.738719
+  type: 'test'
+  ...
+# Subtest: scorePair: tone now gradeable — warm lens vs 'too casual' disagrees, medium stays uncaptured
+ok 186 - scorePair: tone now gradeable — warm lens vs 'too casual' disagrees, medium stays uncaptured
+  ---
+  duration_ms: 0.262991
+  type: 'test'
+  ...
+# Subtest: analyzePushback: per-rule rate vs its complement baseline, flag only above both bars
+ok 187 - analyzePushback: per-rule rate vs its complement baseline, flag only above both bars
+  ---
+  duration_ms: 0.776177
+  type: 'test'
+  ...
+# Subtest: analyzePushback: below MIN_SAMPLE is 'not enough data', never a flag
+ok 188 - analyzePushback: below MIN_SAMPLE is 'not enough data', never a flag
+  ---
+  duration_ms: 0.211736
+  type: 'test'
+  ...
+# Subtest: analyzePushback: a globally grumpy week raises the baseline, indicts no rule
+ok 189 - analyzePushback: a globally grumpy week raises the baseline, indicts no rule
+  ---
+  duration_ms: 1.103924
+  type: 'test'
+  ...
+# Subtest: analyzePushback: orphaned rule ids group by source, never in the tunable list
+ok 190 - analyzePushback: orphaned rule ids group by source, never in the tunable list
+  ---
+  duration_ms: 0.174015
+  type: 'test'
+  ...
+# Subtest: renderTuneReport: pushback section, stated bars, and advisory-only suggestions
+ok 191 - renderTuneReport: pushback section, stated bars, and advisory-only suggestions
+  ---
+  duration_ms: 0.549658
+  type: 'test'
+  ...
+# Subtest: CURRENT_RULE_IDS: registry stays honest against deriveCadenceTraced
+ok 192 - CURRENT_RULE_IDS: registry stays honest against deriveCadenceTraced
+  ---
+  duration_ms: 0.345545
+  type: 'test'
+  ...
+# Subtest: demo: ship room reads fast/decisive/act-freely
+ok 193 - demo: ship room reads fast/decisive/act-freely
+  ---
+  duration_ms: 0.599627
+  type: 'test'
+  ...
+# Subtest: demo: think room reads deliberate/warm/exploratory/ask-first
+ok 194 - demo: think room reads deliberate/warm/exploratory/ask-first
+  ---
+  duration_ms: 0.121318
+  type: 'test'
+  ...
+# Subtest: demo: the same prompt's intent fires in both rooms — the hierarchy resolves it
+ok 195 - demo: the same prompt's intent fires in both rooms — the hierarchy resolves it
+  ---
+  duration_ms: 0.206617
+  type: 'test'
+  ...
+# Subtest: demo: effectiveNudges keeps the last write per dial
+ok 196 - demo: effectiveNudges keeps the last write per dial
+  ---
+  duration_ms: 0.049573
+  type: 'test'
+  ...
+# Subtest: demo: markdown carries prompt, both rooms, and the honesty line
+ok 197 - demo: markdown carries prompt, both rooms, and the honesty line
+  ---
+  duration_ms: 0.350175
+  type: 'test'
+  ...
+# Subtest: demo cli: parse defaults, scene selection, and usage errors
+ok 198 - demo cli: parse defaults, scene selection, and usage errors
+  ---
+  duration_ms: 1.496217
+  type: 'test'
+  ...
+# Subtest: demo cli: dry run emits markdown without ever spawning claude
+ok 199 - demo cli: dry run emits markdown without ever spawning claude
+  ---
+  duration_ms: 0.578808
+  type: 'test'
+  ...
+# Subtest: demo cli: full run prepends each room's block to the same prompt
+ok 200 - demo cli: full run prepends each room's block to the same prompt
+  ---
+  duration_ms: 0.284907
+  type: 'test'
+  ...
+# Subtest: demo cli: a failed claude run exits 1 and says why
+ok 201 - demo cli: a failed claude run exits 1 and says why
+  ---
+  duration_ms: 0.179865
+  type: 'test'
+  ...
+# Subtest: demo cli: --out writes the file instead of stdout
+ok 202 - demo cli: --out writes the file instead of stdout
+  ---
+  duration_ms: 0.241861
+  type: 'test'
+  ...
+# Subtest: config: CADENCE_PAUSED env silences per-process (the demo child guard)
+ok 203 - config: CADENCE_PAUSED env silences per-process (the demo child guard)
+  ---
+  duration_ms: 0.052178
+  type: 'test'
+  ...
+# Subtest: chrome audio: parseChromeMedia reads 'Artist - Track' and strips YouTube chrome
+ok 204 - chrome audio: parseChromeMedia reads 'Artist - Track' and strips YouTube chrome
+  ---
+  duration_ms: 0.381484
+  type: 'test'
+  ...
+# Subtest: chrome audio: a youtube.com title with no 'Artist - Track' shape is not music
+ok 205 - chrome audio: a youtube.com title with no 'Artist - Track' shape is not music
+  ---
+  duration_ms: 0.155143
+  type: 'test'
+  ...
+# Subtest: chrome audio: dedicated music hosts are trusted without an artist in the title
+ok 206 - chrome audio: dedicated music hosts are trusted without an artist in the title
+  ---
+  duration_ms: 0.086277
+  type: 'test'
+  ...
+# Subtest: chrome audio: script filters to media hosts inside osascript and scans active tabs, then background tabs
+ok 207 - chrome audio: script filters to media hosts inside osascript and scans active tabs, then background tabs
+  ---
+  duration_ms: 0.255041
+  type: 'test'
+  ...
+# Subtest: chrome audio: script compiles and runs (skipped without Chrome)
+ok 208 - chrome audio: script compiles and runs (skipped without Chrome) # SKIP macOS-only
+  ---
+  duration_ms: 0.027654
+  type: 'test'
+  ...
+# Subtest: chrome audio: opt-in, listed in OPT_IN_PROVIDERS, off by default
+ok 209 - chrome audio: opt-in, listed in OPT_IN_PROVIDERS, off by default
+  ---
+  duration_ms: 0.072831
+  type: 'test'
+  ...
+# Subtest: music history: pushSample dedupes a burst, re-adds after a fast interval, prunes the window, caps size
+ok 210 - music history: pushSample dedupes a burst, re-adds after a fast interval, prunes the window, caps size
+  ---
+  duration_ms: 0.455566
+  type: 'test'
+  ...
+# Subtest: music history: checkIntervalMs is 3 min while changing, 30 min once stable
+ok 211 - music history: checkIntervalMs is 3 min while changing, 30 min once stable
+  ---
+  duration_ms: 0.120779
+  type: 'test'
+  ...
+# Subtest: music history: summarizeWindow is duration-weighted, not sample-weighted
+ok 212 - music history: summarizeWindow is duration-weighted, not sample-weighted
+  ---
+  duration_ms: 0.662648
+  type: 'test'
+  ...
+# Subtest: music history: backs off to 30 min after the same track holds, and snaps back on change or silence
+ok 213 - music history: backs off to 30 min after the same track holds, and snaps back on change or silence
+  ---
+  duration_ms: 49.72743
+  type: 'test'
+  ...
+# Subtest: music history: maybeSpawnMusicSampler respects the current interval and stamps first
+ok 214 - music history: maybeSpawnMusicSampler respects the current interval and stamps first
+  ---
+  duration_ms: 51.48895
+  type: 'test'
+  ...
+# Subtest: music history: hook records a check inline and leaves nothing behind when paused
+ok 215 - music history: hook records a check inline and leaves nothing behind when paused
+  ---
+  duration_ms: 98.437121
+  type: 'test'
+  ...
+# Subtest: music history: the prompt block shows the session window when the dials use it
+ok 216 - music history: the prompt block shows the session window when the dials use it
+  ---
+  duration_ms: 0.275735
+  type: 'test'
+  ...
+# Subtest: legacy snapshots: original Cadence output is unchanged
+ok 217 - legacy snapshots: original Cadence output is unchanged
+  ---
+  duration_ms: 5.44785
+  type: 'test'
+  ...
+1..217
+# tests 217
+# suites 0
+# pass 213
+# fail 0
+# cancelled 0
+# skipped 4
+# todo 0
+# duration_ms 9344.911876
