@@ -1,5 +1,5 @@
 # A merge verifies a release candidate; publication is a separate, explicit
-# dispatch. It creates the GitHub Release, then moves the `release` branch that
+# dispatch. It creates the GitHub Release, then moves the `stable` branch that
 # the plugin marketplace installs from.
 name: Release
 
@@ -11,7 +11,7 @@ on:
         required: true
         type: string
       publish:
-        description: Create the GitHub Release and ship it to the release branch
+        description: Create the GitHub Release and ship it to the stable branch
         required: true
         type: boolean
         default: false
@@ -75,7 +75,7 @@ jobs:
         with:
           name: release-package
           path: ${{ runner.temp }}/cadence-package
-      - name: Create the GitHub Release, then ship the tested files to the release branch
+      - name: Create the GitHub Release, then ship the tested files to the stable branch
         env:
           RELEASE_TARGET: ${{ needs.target.outputs.sha }}
           GH_TOKEN: ${{ github.token }}

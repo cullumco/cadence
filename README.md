@@ -163,7 +163,7 @@ Set a self-report so you can feel the difference:
 Change your mind anytime: `/cadence:pause` silences everything instantly,
 `/cadence:resume` brings it back.
 
-The marketplace installs the built `release` branch of this repo. To try unreleased changes
+The marketplace installs the built `stable` branch of this repo. To try unreleased changes
 from source, see [`ALPHA.md`](ALPHA.md).
 
 The prompt hook has a ~1.5s budget and exits silently when it has nothing to
@@ -401,7 +401,7 @@ npm run release:alpha -- --dry-run # build, validate, test, pack, install smoke 
 The local release command always defaults to a dry run. The `Release` GitHub
 workflow verifies an exact reviewed commit on Linux and macOS, creates the
 matching tag and GitHub Release with the tested tarball, then moves the
-`release` branch that the marketplace installs from. Both plugin manifests, the lockfile and versioned release
+`stable` branch that the marketplace installs from. Both plugin manifests, the lockfile and versioned release
 notes must match the package version. See [`RELEASING.md`](RELEASING.md) for
 dispatch and recovery.
 

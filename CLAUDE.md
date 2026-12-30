@@ -174,7 +174,7 @@ proactivity alone must *not* be enough to block.
 
 The TypeScript in `src/` compiles to `dist/`, which is not committed on `main`.
 Distribution is GitHub only: the `Release` workflow attaches the tested tarball
-to a GitHub Release and commits its files to the `release` branch, which
+to a GitHub Release and commits its files to the `stable` branch, which
 `marketplace.json` points at. Never edit that branch by hand. The tarball and the
 `.claude-plugin/` manifests both point at `dist/hook.js` and `dist/stop.js`.
 The `hooks/hooks.json` file references `${CLAUDE_PLUGIN_ROOT}/dist/hook.js` —

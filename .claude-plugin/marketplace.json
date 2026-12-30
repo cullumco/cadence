@@ -13,7 +13,7 @@
       "source": {
         "source": "github",
         "repo": "cullumco/cadence",
-        "ref": "release"
+        "ref": "stable"
       },
       "category": "Productivity",
       "tags": [

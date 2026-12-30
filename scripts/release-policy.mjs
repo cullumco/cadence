@@ -4,7 +4,7 @@ import { join } from "node:path";
 export const PACKAGE = "@cullumco/cadence";
 export const REPOSITORY = "cullumco/cadence";
 // The branch the marketplace installs from: built, tested package files only.
-export const CHANNEL = "release";
+export const CHANNEL = "stable";
 const VERSION = /^(0|[1-9]\d*)\.(0|[1-9]\d*)\.(0|[1-9]\d*)$/;
 
 export function validateMetadata({ pkg, lock, claude, codex, marketplace, notes }) {

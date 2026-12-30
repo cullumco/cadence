@@ -11,11 +11,11 @@ explicit `/release` invocation authorizes the documented release flow unless
 the user limits it; do not ask for the same authorization again. Cadence ships
 from GitHub only; never publish to npm.
 
-1. Check the latest GitHub Release and the version on the `release` branch. Decide an unpublished
+1. Check the latest GitHub Release and the version on the `stable` branch. Decide an unpublished
    version; do not assume `main` has already shipped.
 2. On a branch, synchronize `package.json`, both root versions in
    `package-lock.json`, `.claude-plugin/plugin.json` and
-   `.codex-plugin/plugin.json`. The marketplace keeps pointing at `release`.
+   `.codex-plugin/plugin.json`. The marketplace keeps pointing at `stable`.
 3. Write `.github/releases/vX.Y.Z.md` before committing. Run
    `npm run release:alpha -- --dry-run`: build, version/manifest checks, tests,
    pack and temporary consumer smoke test. The local command never publishes.
@@ -30,11 +30,11 @@ from GitHub only; never publish to npm.
    ```
 
 6. Follow the run. It creates the tag and GitHub Release with the tested
-   tarball, then moves the `release` branch. Check the tag's commit and the
-   version on `release` before reporting success.
+   tarball, then moves the `stable` branch. Check the tag's commit and the
+   version on `stable` before reporting success.
 7. If a step fails, use the recovery section in `RELEASING.md`. Re-run the
    failed job in the same run; never replace a release's files, move a
-   conflicting tag or push to `release` by hand.
+   conflicting tag or push to `stable` by hand.
 
 Vercel deploys the website from `main` independently. Its success is not evidence
 that the plugin shipped, and shipping does not update users' plugin caches.

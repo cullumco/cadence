@@ -16,13 +16,13 @@ export async function publishVerified({ meta, target, integrity, github, release
     if ((await releaseIntegrity()) !== integrity) throw new Error("The GitHub release already has different bytes for this version; bump the version.");
   }
   const current = await channel();
-  if (current && compareVersions(meta.version, current.version) < 0) throw new Error("Refusing to move the release branch back to an older version.");
+  if (current && compareVersions(meta.version, current.version) < 0) throw new Error("Refusing to move the stable branch back to an older version.");
 
   if (!existing) await createRelease();
   if ((await tagCommit())?.sha !== target) throw new Error("Published GitHub tag does not match the tested commit.");
   if (!current?.matches) {
     await updateChannel();
-    if (!(await channel())?.matches) throw new Error("The release branch does not hold the tested package.");
+    if (!(await channel())?.matches) throw new Error("The stable branch does not hold the tested package.");
   }
   return { state: existing && current?.matches ? "already-published" : "published" };
 }

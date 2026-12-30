@@ -14,7 +14,7 @@ The canonical install is the Claude Code marketplace:
 /cadence:try
 ```
 
-`marketplace.json` installs the `release` branch of this repo: built, tested
+`marketplace.json` installs the `stable` branch of this repo: built, tested
 files only. Source on `main` can be ahead of it; a merge or website
 deployment does not update an installation. Existing users receive a release
 through their normal plugin update/reload flow.

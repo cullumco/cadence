@@ -9,7 +9,7 @@ The site and plugin have separate delivery paths. A successful Vercel deployment
 proves that a source commit is live as a website, not that the plugin has
 shipped. See [RELEASING.md](RELEASING.md) for the marketplace and GitHub Releases.
 The site deliberately omits a hardcoded software version from its JSON-LD:
-the available plugin version is whatever the `release` branch holds. That
+the available plugin version is whatever the `stable` branch holds. That
 branch carries a `vercel.json` that turns off Vercel deployments for it.
 
 ## Project configuration

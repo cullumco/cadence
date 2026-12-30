@@ -7,12 +7,12 @@ Cadence ships from GitHub. Nothing is published to npm; the old
 | Surface | Source of truth | What changes it |
 | --- | --- | --- |
 | Source and website | A commit on `main` | Merge a reviewed PR |
-| Installable plugin | The `release` branch (built files only) | `Release` workflow with `publish=true` |
+| Installable plugin | The `stable` branch (built files only) | `Release` workflow with `publish=true` |
 | CLI and MCP server | `cadence.tgz` on the latest GitHub Release | The same workflow run |
 | Installed client | Its local plugin cache | The client's normal plugin update/reload |
 
 `dist/` is not committed on `main`, so the marketplace cannot install from it.
-The workflow commits the tested package files to `release` instead. Never edit
+The workflow commits the tested package files to `stable` instead. Never edit
 that branch by hand, and don't delete it: new installs would fail.
 
 ## Prepare a candidate
@@ -54,14 +54,14 @@ run verifies on both systems again, then:
 3. Creates the tag and GitHub Release with the tested tarball, a copy named
    `cadence.tgz` (so `releases/latest/download/cadence.tgz` always works) and
    `release.json` (commit and SHA-512).
-4. Fast-forwards `release` to the same files. This is the step that ships.
+4. Fast-forwards `stable` to the same files. This is the step that ships.
 
 ## Verify and recover
 
 ```bash
 gh release view vX.Y.Z --repo cullumco/cadence
 gh api repos/cullumco/cadence/commits/vX.Y.Z --jq .sha
-gh api 'repos/cullumco/cadence/contents/package.json?ref=release' --jq '.content' | base64 -d | grep '"version"'
+gh api 'repos/cullumco/cadence/contents/package.json?ref=stable' --jq '.content' | base64 -d | grep '"version"'
 ```
 
 If a step fails, **re-run the failed job in the same run**. It reuses the tested

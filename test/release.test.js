@@ -15,7 +15,7 @@ const metadata = () => ({
   pkg: { name: expected.name, version: "0.4.0", repository: { url: "git+https://github.com/cullumco/cadence.git" } },
   lock: { version: "0.4.0", packages: { "": { version: "0.4.0" } } },
   claude: { name: "cadence", version: "0.4.0" }, codex: { name: "cadence", version: "0.4.0" },
-  marketplace: { plugins: [{ name: "cadence", source: { source: "github", repo: "cullumco/cadence", ref: "release" } }] }, notes: "Changes for 0.4.0",
+  marketplace: { plugins: [{ name: "cadence", source: { source: "github", repo: "cullumco/cadence", ref: "stable" } }] }, notes: "Changes for 0.4.0",
 });
 
 test("release: all package and plugin versions must match before packing", () => {
@@ -35,7 +35,7 @@ test("release: missing notes, wrong package and any other marketplace source fai
   for (const source of [
     { source: "npm", package: expected.name },
     { source: "github", repo: "cullumco/cadence" },
-    { source: "github", repo: "cullumco/cadence", ref: "release", sha: commit },
+    { source: "github", repo: "cullumco/cadence", ref: "stable", sha: commit },
   ]) {
     data.marketplace.plugins[0].source = source;
     assert.throws(() => validateMetadata(data), /Marketplace/);
