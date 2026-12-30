@@ -1,0 +1,30 @@
+{
+  "name": "cadence",
+  "description": "Ambient context plugins from Cullum&Co.",
+  "owner": {
+    "name": "Cullum&Co",
+    "email": "scott@cullum.co"
+  },
+  "plugins": [
+    {
+      "name": "cadence",
+      "displayName": "Cadence",
+      "description": "Agents that read the room: embodied state, cadence dials, and conservative finish-line guardrails for Claude Code. macOS-only alpha.",
+      "source": {
+        "source": "github",
+        "repo": "cullumco/cadence",
+        "ref": "stable"
+      },
+      "category": "Productivity",
+      "tags": [
+        "context",
+        "hooks",
+        "agents",
+        "claude-code"
+      ],
+      "homepage": "https://cadence.cullum.co/",
+      "repository": "https://github.com/cullumco/cadence",
+      "license": "MIT"
+    }
+  ]
+}

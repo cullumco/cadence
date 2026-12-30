@@ -1,0 +1,20 @@
+{
+  "name": "cadence",
+  "displayName": "Cadence",
+  "version": "0.4.0",
+  "description": "Ambient context for Claude Code: embodied signals, cadence dials, and finish-line guardrails. Richest signals on macOS; universal signals everywhere.",
+  "author": {
+    "name": "Cullum&Co",
+    "url": "https://cullum.co"
+  },
+  "homepage": "https://cadence.cullum.co/",
+  "repository": "https://github.com/cullumco/cadence",
+  "license": "MIT",
+  "keywords": [
+    "context",
+    "hooks",
+    "cadence",
+    "ambient-context",
+    "claude-code"
+  ]
+}
