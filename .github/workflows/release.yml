@@ -1,5 +1,6 @@
 # A merge verifies a release candidate; publication is a separate, explicit
-# dispatch. npm is the marketplace source, so GitHub Release follows npm proof.
+# dispatch. It creates the GitHub Release, then moves the `release` branch that
+# the plugin marketplace installs from.
 name: Release
 
 on:
@@ -10,7 +11,7 @@ on:
         required: true
         type: string
       publish:
-        description: Publish the tested package to npm and create its GitHub Release
+        description: Create the GitHub Release and ship it to the release branch
         required: true
         type: boolean
         default: false
@@ -58,10 +59,8 @@ jobs:
     if: inputs.publish
     needs: [target, verify]
     runs-on: ubuntu-latest
-    environment: npm
     permissions:
       contents: write
-      id-token: write
     steps:
       - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
         with:
@@ -72,17 +71,17 @@ jobs:
         with:
           node-version: '24'
           package-manager-cache: false
-      - name: Install the reviewed npm CLI with trusted publishing support
-        run: npm install --global npm@11.16.0 --ignore-scripts --no-audit --no-fund
       - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4
         with:
           name: release-package
           path: ${{ runner.temp }}/cadence-package
-      - name: Publish tested bytes, verify npm, then create the matching GitHub Release
+      - name: Create the GitHub Release, then ship the tested files to the release branch
         env:
           RELEASE_TARGET: ${{ needs.target.outputs.sha }}
           GH_TOKEN: ${{ github.token }}
-        run: node scripts/release-alpha.mjs --publish "$RUNNER_TEMP/cadence-package"
+        run: |
+          gh auth setup-git
+          node scripts/release-alpha.mjs --publish "$RUNNER_TEMP/cadence-package"
 
   dry-run:
     if: ${{ !inputs.publish }}

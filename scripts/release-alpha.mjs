@@ -1,12 +1,12 @@
 #!/usr/bin/env node
 import { spawnSync } from "node:child_process";
 import { createHash } from "node:crypto";
-import { mkdtemp, readFile, rm } from "node:fs/promises";
+import { copyFile, mkdtemp, readFile, rm, writeFile } from "node:fs/promises";
 import { join } from "node:path";
 import { tmpdir } from "node:os";
-import { setTimeout as delay } from "node:timers/promises";
-import { PACKAGE, REPOSITORY, readMetadata, validateTarget, validateReceipt } from "./release-policy.mjs";
+import { CHANNEL, PACKAGE, REPOSITORY, readMetadata, validateTarget, validateReceipt } from "./release-policy.mjs";
 import { publishVerified } from "./release-publish.mjs";
+import { packageTree, pushChannel, readChannel } from "./release-channel.mjs";
 
 function run(command, args, capture = false) {
   const result = spawnSync(command, args, { encoding: "utf8", stdio: capture ? "pipe" : "inherit", shell: false });
@@ -14,20 +14,13 @@ function run(command, args, capture = false) {
   return result.stdout?.trim() ?? "";
 }
 
-async function github(path, options = {}) {
+async function github(path) {
   const response = await fetch(`https://api.github.com/repos/${REPOSITORY}/${path}`, {
-    ...options,
-    headers: { Accept: "application/vnd.github+json", Authorization: `Bearer ${process.env.GH_TOKEN}`, "Content-Type": "application/json" },
+    headers: { Accept: "application/vnd.github+json", Authorization: `Bearer ${process.env.GH_TOKEN}` },
     signal: AbortSignal.timeout(20_000),
   });
-  if (response.status === 404 && !options.method) return null;
+  if (response.status === 404) return null;
   if (!response.ok) throw new Error(`GitHub ${path}: HTTP ${response.status}`);
-  return response.json();
-}
-
-async function registry() {
-  const response = await fetch(`https://registry.npmjs.org/${encodeURIComponent(PACKAGE)}`, { signal: AbortSignal.timeout(20_000), cache: "no-store" });
-  if (!response.ok) throw new Error(`npm metadata: HTTP ${response.status}`);
   return response.json();
 }
 
@@ -44,7 +37,7 @@ async function main() {
       run("npm", ["run", "verify:alpha", "--", "--pack-dir", scratch]);
       const receipt = JSON.parse(await readFile(join(scratch, "release.json"), "utf8"));
       console.log(JSON.stringify({ ...receipt, mode: "dry-run", next: `Dispatch Release on main with target=<approved merge SHA> and publish=true to release ${meta.tag}.` }, null, 2));
-      console.log("Dry run complete. No publish/authentication commands, tags, releases, or deployments were requested.");
+      console.log("Dry run complete. Nothing was published: no tag, release, branch push or deployment.");
     } finally {
       await rm(scratch, { recursive: true, force: true });
     }
@@ -68,14 +61,24 @@ async function main() {
   const integrity = `sha512-${createHash("sha512").update(await readFile(tarball)).digest("base64")}`;
   validateReceipt(receipt, { ...meta, commit: target }, integrity);
 
-  const { release } = await publishVerified({
-    meta, target, integrity, github, registry, sleep: delay,
-    // OIDC authenticates publish directly; whoami cannot validate OIDC.
-    // --ignore-scripts preserves the tarball verified and installed in CI.
-    publish: () => run("npm", ["publish", tarball, "--access", "public", "--tag", "latest", "--ignore-scripts", "--registry=https://registry.npmjs.org"]),
+  const tree = await packageTree(tarball);
+  const { state } = await publishVerified({
+    meta, target, integrity, github,
+    releaseIntegrity: async () => JSON.parse(run("gh", ["release", "download", meta.tag, "--repo", REPOSITORY, "--pattern", "release.json", "--output", "-"], true)).integrity,
+    createRelease: async () => {
+      // cadence.tgz keeps releases/latest/download/cadence.tgz a stable URL.
+      const stable = join(artifactDir, "cadence.tgz");
+      const notes = join(artifactDir, "notes.md");
+      await copyFile(tarball, stable);
+      await writeFile(notes, meta.notes);
+      run("gh", ["release", "create", meta.tag, tarball, stable, join(artifactDir, "release.json"), "--repo", REPOSITORY, "--target", target, "--title", meta.tag, "--notes-file", notes, "--latest"]);
+    },
+    channel: async () => readChannel(tree),
+    updateChannel: async () => pushChannel(tree, `Cadence ${meta.version}\n\nBuilt from ${target}\nPackage ${integrity}`),
   });
-  console.log(`Verified ${PACKAGE}@${meta.version} (${integrity}) and ${release.html_url} at ${target}.`);
-  console.log("The marketplace resolves npm latest. Installed clients still need their normal plugin update/reload.");
+  console.log(`${state}: ${PACKAGE}@${meta.version} (${integrity}) from ${target}.`);
+  console.log(`https://github.com/${REPOSITORY}/releases/tag/${meta.tag}`);
+  console.log(`The marketplace installs the ${CHANNEL} branch. Existing installs still need their normal plugin update/reload.`);
 }
 
 main().catch((error) => { console.error(error.message); process.exitCode = 1; });

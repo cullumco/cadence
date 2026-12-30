@@ -6,10 +6,11 @@ by the **cadence** Vercel project in **CullumCo**. Its Git integration deploys
 integration; no second GitHub Actions production-deploy job is needed.
 
 The site and plugin have separate delivery paths. A successful Vercel deployment
-proves that a source commit is live as a website, not that its npm package has
-shipped. See [RELEASING.md](RELEASING.md) for npm, marketplace and GitHub Releases.
+proves that a source commit is live as a website, not that the plugin has
+shipped. See [RELEASING.md](RELEASING.md) for the marketplace and GitHub Releases.
 The site deliberately omits a hardcoded software version from its JSON-LD:
-the available plugin version is determined by npm `latest`.
+the available plugin version is whatever the `release` branch holds. That
+branch carries a `vercel.json` that turns off Vercel deployments for it.
 
 ## Project configuration
 
@@ -54,4 +55,4 @@ A failed deploy is diagnosed in that deployment's build logs. Do not run
 The page includes Vercel Web Analytics. Enable Analytics in the project settings
 if desired; page-view collection and custom install-CTA event availability
 depend on the project's plan and settings. This is independent of release
-verification and does not require republishing the npm package.
+verification and does not require republishing the plugin.

@@ -2,7 +2,7 @@
 
 > Cadence is an ambient context layer for Claude Code. It reads the room — the intent in your prompt, music, time of day, self-reported state, git activity — and injects that state into every prompt so the agent can respond like someone who actually knows what you're in the middle of.
 
-Cadence is built by Cullum & Co (https://cullum.co). It is an open-source (MIT) Claude Code plugin, built for the Mac (alpha), distributed via npm as `@cullumco/cadence`. The GitHub README is the canonical, complete documentation; this site is the why.
+Cadence is built by Cullum & Co (https://cullum.co). It is an open-source (MIT) Claude Code plugin, built for the Mac (alpha), distributed from GitHub (`cullumco/cadence`). The GitHub README is the canonical, complete documentation; this site is the why.
 
 ## What it does
 
@@ -26,4 +26,4 @@ Developer-practitioners who use Claude Code seriously — engineers, writers, an
 
 - [GitHub — the full documentation](https://github.com/cullumco/cadence)
 - [Website](https://cadence.cullum.co/)
-- [npm](https://www.npmjs.com/package/@cullumco/cadence)
+- [Releases](https://github.com/cullumco/cadence/releases)

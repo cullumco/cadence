@@ -163,7 +163,7 @@ Set a self-report so you can feel the difference:
 Change your mind anytime: `/cadence:pause` silences everything instantly,
 `/cadence:resume` brings it back.
 
-The marketplace installs the published npm package. To try unreleased changes
+The marketplace installs the built `release` branch of this repo. To try unreleased changes
 from source, see [`ALPHA.md`](ALPHA.md).
 
 The prompt hook has a ~1.5s budget and exits silently when it has nothing to
@@ -365,14 +365,16 @@ plugin's hooks already inject the room.)
   "mcpServers": {
     "cadence": {
       "command": "npx",
-      "args": ["-y", "@cullumco/cadence", "mcp"]
+      "args": ["-y", "--package=https://github.com/cullumco/cadence/releases/latest/download/cadence.tgz", "cadence", "mcp"]
     }
   }
 }
 ```
 
-(If you installed globally, `"command": "cadence", "args": ["mcp"]` skips the
-npx cold start. Cursor and other stdio MCP clients take the same command.)
+(Or install the CLI once with `npm install -g https://github.com/cullumco/cadence/releases/latest/download/cadence.tgz`,
+then `"command": "cadence", "args": ["mcp"]` skips the npx cold start. Run that
+install again to update; npx can keep using a copy it already downloaded.
+Cursor and other stdio MCP clients take the same command.)
 
 Every read collects fresh signals — no cache, bounded at 2s. Notes:
 
@@ -388,8 +390,8 @@ Every read collects fresh signals — no cache, bounded at 2s. Notes:
 
 ## Alpha release checklist
 
-`@cullumco/cadence` is live on npm. Merging to `main` verifies a candidate;
-publishing is an explicit step:
+Cadence ships from GitHub, not npm (the npm package stopped at 0.3.0). Merging
+to `main` verifies a candidate; publishing is an explicit step:
 
 ```bash
 npm ci --ignore-scripts
@@ -397,11 +399,11 @@ npm run release:alpha -- --dry-run # build, validate, test, pack, install smoke 
 ```
 
 The local release command always defaults to a dry run. The `Release` GitHub
-workflow verifies an exact reviewed commit on Linux and macOS, publishes the
-tested tarball, confirms its integrity on npm, then creates the matching tag
-and GitHub Release. Both plugin manifests, the lockfile and versioned release
+workflow verifies an exact reviewed commit on Linux and macOS, creates the
+matching tag and GitHub Release with the tested tarball, then moves the
+`release` branch that the marketplace installs from. Both plugin manifests, the lockfile and versioned release
 notes must match the package version. See [`RELEASING.md`](RELEASING.md) for
-trusted-publisher setup, dispatch and recovery.
+dispatch and recovery.
 
 The [website deployment](DEPLOY.md) follows `main` through Vercel independently.
 It does not publish the plugin or update existing installations.

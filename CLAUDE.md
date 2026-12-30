@@ -53,7 +53,7 @@ in `package-lock.json`, `.claude-plugin/plugin.json` and
 `.codex-plugin/plugin.json` synchronized, and commit `.github/releases/vX.Y.Z.md`
 before releasing. Publication uses the `Release` workflow with an exact reviewed
 main commit; the default workflow and local command only verify. Website
-deployment is separate and never publishes npm.
+deployment is separate and never ships the plugin.
 
 ## Architecture
 
@@ -172,7 +172,10 @@ proactivity alone must *not* be enough to block.
 
 ### Distribution: TS → dist → packaged plugin
 
-The TypeScript in `src/` compiles to `dist/`. The npm package and the
+The TypeScript in `src/` compiles to `dist/`, which is not committed on `main`.
+Distribution is GitHub only: the `Release` workflow attaches the tested tarball
+to a GitHub Release and commits its files to the `release` branch, which
+`marketplace.json` points at. Never edit that branch by hand. The tarball and the
 `.claude-plugin/` manifests both point at `dist/hook.js` and `dist/stop.js`.
 The `hooks/hooks.json` file references `${CLAUDE_PLUGIN_ROOT}/dist/hook.js` —
 do not change those paths casually; `verify:alpha` smoke-tests them by

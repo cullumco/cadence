@@ -3,6 +3,8 @@ import { join } from "node:path";
 
 export const PACKAGE = "@cullumco/cadence";
 export const REPOSITORY = "cullumco/cadence";
+// The branch the marketplace installs from: built, tested package files only.
+export const CHANNEL = "release";
 const VERSION = /^(0|[1-9]\d*)\.(0|[1-9]\d*)\.(0|[1-9]\d*)$/;
 
 export function validateMetadata({ pkg, lock, claude, codex, marketplace, notes }) {
@@ -20,8 +22,8 @@ export function validateMetadata({ pkg, lock, claude, codex, marketplace, notes 
   }
   if (claude.name !== "cadence" || codex.name !== "cadence") throw new Error("Plugin name drift.");
   const source = marketplace.plugins?.find((plugin) => plugin.name === "cadence")?.source;
-  if (source?.source !== "npm" || source.package !== PACKAGE || source.version) {
-    throw new Error("Marketplace must resolve the unpinned @cullumco/cadence npm package.");
+  if (source?.source !== "github" || source.repo !== REPOSITORY || source.ref !== CHANNEL || source.sha) {
+    throw new Error(`Marketplace must install from the ${CHANNEL} branch of ${REPOSITORY}.`);
   }
   if (!notes?.trim()) throw new Error(`Missing release notes: .github/releases/v${pkg.version}.md`);
   return { name: pkg.name, version: pkg.version, tag: `v${pkg.version}` };
@@ -55,29 +57,12 @@ export function validateReceipt(receipt, expected, actualIntegrity) {
   if (receipt.filename !== `cullumco-cadence-${expected.version}.tgz`) throw new Error("Unexpected tarball filename.");
 }
 
-function compareVersions(a, b) {
-  if (!VERSION.test(a) || !VERSION.test(b)) throw new Error("Cannot compare non-stable npm versions.");
+export function compareVersions(a, b) {
+  if (!VERSION.test(a) || !VERSION.test(b)) throw new Error("Cannot compare non-stable versions.");
   const left = a.split(".").map(BigInt);
   const right = b.split(".").map(BigInt);
   for (let i = 0; i < 3; i++) {
     if (left[i] !== right[i]) return left[i] > right[i] ? 1 : -1;
   }
   return 0;
-}
-
-// Resume only when npm serves the exact tested bytes; never move latest back.
-export function publicationState(expected, registry) {
-  const current = registry?.versions?.[expected.version];
-  const latest = registry?.["dist-tags"]?.latest;
-  if (current) {
-    if (current.dist?.integrity !== expected.integrity) throw new Error("npm already has different bytes for this version; bump the version.");
-    if (latest !== expected.version) throw new Error("This version is published but is not npm latest; refusing to change dist-tags.");
-    return "already-published";
-  }
-  if (latest && compareVersions(expected.version, latest) <= 0) throw new Error("Refusing to publish a version older than npm latest.");
-  return "publish";
-}
-
-export function assertPublished(expected, registry) {
-  if (publicationState(expected, registry) !== "already-published") throw new Error("The tested package is not yet visible on npm.");
 }

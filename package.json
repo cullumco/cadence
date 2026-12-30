@@ -2,6 +2,7 @@
   "name": "@cullumco/cadence",
   "version": "0.4.0",
   "description": "Agents that read the room. Ambient context, cadence dials, and finish-line guardrails for Claude Code and any agent harness. Richest signals on macOS; universal signals (time, git, activity, intent, self-report) everywhere.",
+  "private": true,
   "type": "module",
   "bin": {
     "cadence": "bin/cadence"
@@ -13,9 +14,6 @@
   },
   "bugs": {
     "url": "https://github.com/cullumco/cadence/issues"
-  },
-  "publishConfig": {
-    "access": "public"
   },
   "files": [
     ".claude-plugin",
@@ -34,7 +32,6 @@
     "test": "node --test test/*.test.js",
     "test:coverage": "c8 --include 'dist/**/*.js' --exclude 'dist/**/*.d.ts' --reporter=text --reporter=html node --test test/cadence.test.js",
     "prepack": "npm run build",
-    "prepublishOnly": "node scripts/verify-alpha.mjs --no-install-smoke",
     "release:alpha": "node scripts/release-alpha.mjs",
     "verify:alpha": "node scripts/verify-alpha.mjs",
     "plugin:validate": "claude plugin validate .claude-plugin/plugin.json && claude plugin validate --strict .claude-plugin/marketplace.json",
