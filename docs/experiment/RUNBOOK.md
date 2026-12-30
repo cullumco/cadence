@@ -6,7 +6,7 @@ repository root. Outputs go to `./experiment-runs/` (gitignored, files `0600`).
 ## 0. Set up (once)
 
 ```bash
-git switch experiment/work-profile
+git switch main && git pull     # the experiment merged to main in PR #14 (2026-12-19)
 npm ci
 npm run build && npm test        # expect 0 failures (4 macOS-only skips on Linux)
 ```
@@ -172,8 +172,16 @@ keeps its meaning: total silence in both profiles.
 node bin/cadence work off               # profile off (and unset CADENCE_PROFILE if you exported it)
 node bin/cadence work reset --all       # remove experiment-owned state (~/.cadence/work)
 rm -rf experiment-runs/                 # remove local experiment outputs
-git switch main                         # original code; this branch never touched main
-# optionally: git branch -D experiment/work-profile
+```
+
+That is the whole rollback. The experiment's code is on `main` (merged in PR
+#14), but the work profile is off by default, and with it off the original hooks
+run. To remove the code as well, revert the merge on a new branch and open a
+pull request:
+
+```bash
+git switch -c revert-work-profile main
+git revert -m 1 6327d98                 # the PR #14 merge commit
 ```
 
 Legacy state (`~/.cadence/config.json` pins, self-report, tune log) is never
