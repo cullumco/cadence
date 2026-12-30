@@ -1,33 +1,28 @@
-import { publicationState, assertPublished } from "./release-policy.mjs";
+import { compareVersions } from "./release-policy.mjs";
 
-// Effects are injected so failure ordering and retries are tested without ever
-// contacting publishing endpoints or requiring credentials.
-export async function publishVerified({ meta, target, integrity, github, registry, publish, sleep }) {
+// Effects are injected so ordering and retries are tested without touching
+// GitHub. The release (immutable record + tarball) comes first; moving the
+// channel branch is what ships to plugin users, so it comes last.
+export async function publishVerified({ meta, target, integrity, github, releaseIntegrity, createRelease, channel, updateChannel }) {
   const tagCommit = async () => {
     const ref = await github(`git/ref/tags/${meta.tag}`);
     return ref ? github(`commits/${meta.tag}`) : null;
   };
   const existingTag = await tagCommit();
-  if (existingTag && existingTag.sha !== target) throw new Error(`${meta.tag} already points to a different commit.`);
-  const existingRelease = await github(`releases/tags/${meta.tag}`);
-  if (existingRelease && (!existingTag || existingRelease.draft || existingRelease.prerelease)) {
-    throw new Error("Existing GitHub release does not match this stable release.");
+  if (existingTag && existingTag.sha !== target) throw new Error(`${meta.tag} already points to a different commit; bump the version.`);
+  const existing = await github(`releases/tags/${meta.tag}`);
+  if (existing) {
+    if (!existingTag || existing.draft || existing.prerelease) throw new Error("Existing GitHub release does not match this stable release.");
+    if ((await releaseIntegrity()) !== integrity) throw new Error("The GitHub release already has different bytes for this version; bump the version.");
   }
-  const expected = { ...meta, integrity };
-  const state = publicationState(expected, await registry());
-  if (state === "publish") await publish();
+  const current = await channel();
+  if (current && compareVersions(meta.version, current.version) < 0) throw new Error("Refusing to move the stable branch back to an older version.");
 
-  for (let attempt = 0; ; attempt++) {
-    try { assertPublished(expected, await registry()); break; }
-    catch (error) {
-      if (attempt === 5) throw error;
-      await sleep(5_000);
-    }
-  }
-  const release = existingRelease ?? await github("releases", {
-    method: "POST",
-    body: JSON.stringify({ tag_name: meta.tag, target_commitish: target, name: meta.tag, body: meta.notes, draft: false, prerelease: false }),
-  });
+  if (!existing) await createRelease();
   if ((await tagCommit())?.sha !== target) throw new Error("Published GitHub tag does not match the tested commit.");
-  return { release, state };
+  if (!current?.matches) {
+    await updateChannel();
+    if (!(await channel())?.matches) throw new Error("The stable branch does not hold the tested package.");
+  }
+  return { state: existing && current?.matches ? "already-published" : "published" };
 }

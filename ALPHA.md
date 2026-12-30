@@ -14,8 +14,8 @@ The canonical install is the Claude Code marketplace:
 /cadence:try
 ```
 
-`marketplace.json` sources the published `@cullumco/cadence` package from npm.
-Source on `main` can be ahead of the published version; a merge or website
+`marketplace.json` installs the `stable` branch of this repo: built, tested
+files only. Source on `main` can be ahead of it; a merge or website
 deployment does not update an installation. Existing users receive a release
 through their normal plugin update/reload flow.
 
@@ -78,6 +78,6 @@ hook and MCP protocol without changing an active Cadence installation.
 
 CI runs this gate on Linux and macOS through `.github/workflows/verify.yml` for
 pushes and PRs to `main`. The `Release` workflow calls the same gate before any
-publication. Publishing requires an explicitly selected commit, `publish=true`
-and the configured npm trusted publisher. See [RELEASING.md](RELEASING.md) for
-the setup, approvals, publication order and failure recovery.
+publication. Publishing requires an explicitly selected commit and
+`publish=true`. See [RELEASING.md](RELEASING.md) for the publication order and
+failure recovery.

@@ -11,8 +11,9 @@
       "displayName": "Cadence",
       "description": "Agents that read the room: embodied state, cadence dials, and conservative finish-line guardrails for Claude Code. macOS-only alpha.",
       "source": {
-        "source": "npm",
-        "package": "@cullumco/cadence"
+        "source": "github",
+        "repo": "cullumco/cadence",
+        "ref": "stable"
       },
       "category": "Productivity",
       "tags": [

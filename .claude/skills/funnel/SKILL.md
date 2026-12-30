@@ -1,19 +1,19 @@
 ---
 name: funnel
-description: Check Cadence's marketing/install funnel — page traffic, install-CTA clicks, npm downloads, GitHub traffic — and verify the Vercel deploy is current. Use when asked how installs/marketing are going or after pushing site changes.
+description: Check Cadence's marketing/install funnel — page traffic, install-CTA clicks, GitHub clones and release downloads — and verify the Vercel deploy is current. Use when asked how installs/marketing are going or after pushing site changes.
 ---
 
 # Check the funnel
 
-The funnel: referrer → page view → install-CTA click → npm download.
+The funnel: referrer → page view → install-CTA click → GitHub install.
 
 ## Numbers
 
 ```bash
-# npm downloads = the install metric (plugin installs resolve through npm)
-curl -s https://api.npmjs.org/downloads/point/last-week/@cullumco/cadence
-# day-by-day shape (spot the spike after a launch/post):
-curl -s https://api.npmjs.org/downloads/range/last-month/@cullumco/cadence
+# CLI/MCP installs = downloads of the release tarballs (cumulative per release)
+gh api repos/cullumco/cadence/releases --jq '.[] | {tag: .tag_name, downloads: ([.assets[] | select(.name | endswith(".tgz")) | .download_count] | add)}'
+# Plugin installs clone the repo, so clones below are the closest signal; they
+# also include CI and contributors.
 # GitHub traffic (14-day window only — snapshot if history matters)
 gh api repos/cullumco/cadence/traffic/views  --jq '{views: .count, uniques: .uniques}'
 gh api repos/cullumco/cadence/traffic/clones --jq '{clones: .count, uniques: .uniques}'
@@ -43,7 +43,8 @@ curl -s https://cadence.cullum.co/ | grep -c "_vercel/insights"   # expect 1
 
 ## Caveats that already bit us
 
-- npm downloads API lags up to ~24h after a first publish ("not found" ≠ broken).
+- npm downloads stopped being the install metric at 0.4.0: Cadence ships from
+  GitHub, and the npm package is frozen at 0.3.0.
 - Vercel Analytics must be ENABLED in the project dashboard (Analytics tab) —
   the beacon in `index.html` silently no-ops otherwise, so zero views can mean
   "toggle off", not "no traffic". Custom events additionally need a plan with
